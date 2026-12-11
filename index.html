@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظام الأمني - المنشآت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#0b1220;--card:rgba(30,41,59,0.8);--border:rgba(255,255,255,0.1);--primary:#3b82f6;--primary-hover:#2563eb;--success:#10b981;--danger:#ef4444;--warning:#f59e0b;--purple:#8b5cf6;--gold:#d4af37;--text:#f8fafc;--muted:#94a3b8;--input:rgba(15,23,42,0.7)}
+  body.light{--bg:#f1f5f9;--card:rgba(255,255,255,0.98);--border:rgba(0,0,0,0.1);--text:#0f172a;--muted:#475569;--input:#fff}
+  body.light{background-image:none}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+  body{background-color:var(--bg);background-image:radial-gradient(circle at top right,#1e1b4b,transparent 45%),radial-gradient(circle at bottom left,#7c2d12,transparent 45%);color:var(--text);min-height:100vh;padding:18px;transition:.3s}
+  .container{max-width:1500px;margin:auto}
+  header{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);padding:16px 20px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}
+  .header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  header h1{font-size:19px;font-weight:900;background:linear-gradient(to left,#34d399,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .header-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .month-nav{display:flex;align-items:center;gap:6px;background:var(--input);padding:6px;border-radius:12px;border:1px solid var(--border);justify-content:center;flex-wrap:wrap}
+  .month-nav select{padding:8px 12px;min-width:160px;text-align:center;font-weight:700;font-size:13px;background:transparent;border:none;color:var(--text);cursor:pointer;outline:none}
+  .month-nav select option{background:var(--bg);color:var(--text)}
+  .tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .tab{padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--border);transition:.3s;font-size:12px;user-select:none}
+  .tab:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+  .tab.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 15px rgba(59,130,246,.4)}
+  .card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+  .card h2{font-size:15px;margin-bottom:16px;color:var(--text);border-right:4px solid var(--primary);padding-right:12px;display:flex;align-items:center;gap:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;display:block}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13px;background:var(--input);color:var(--text);font-family:inherit;transition:.3s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+  input::placeholder{color:#64748b}
+  .btn{padding:10px 16px;border:none;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:6px;font-family:inherit;justify-content:center}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-hover)}
+  .btn-success{background:var(--success);color:#fff}
+  .btn-danger{background:var(--danger);color:#fff}
+  .btn-warning{background:var(--warning);color:#fff}
+  .btn-purple{background:var(--purple);color:#fff}
+  .btn-info{background:#0ea5e9;color:#fff}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-sm{padding:5px 10px;font-size:11px;border-radius:7px}
+  .btn-lg{padding:12px 26px;font-size:13px}
+  .hidden-field{display:none !important}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+  .table-container{overflow-x:auto;border-radius:11px;border:1px solid var(--border);margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:12px;text-align:right}
+  th{background:rgba(15,23,42,.85);padding:11px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+  body.light th{background:#e2e8f0}
+  td{padding:10px;border-bottom:1px solid var(--border);white-space:nowrap}
+  tr:hover td{background:rgba(255,255,255,.03)}
+  .badge{padding:3px 9px;border-radius:15px;font-size:10px;font-weight:800;display:inline-block}
+  .badge-yes{background:rgba(16,185,129,.2);color:#34d399;border:1px solid #34d399}
+  .badge-no{background:rgba(239,68,68,.2);color:#f87171;border:1px solid #f87171}
+  .badge-info{background:rgba(59,130,246,.2);color:#60a5fa;border:1px solid #60a5fa}
+  .badge-warn{background:rgba(245,158,11,.2);color:#fbbf24;border:1px solid #fbbf24}
+  .badge-purple{background:rgba(139,92,246,.2);color:#a78bfa;border:1px solid #a78bfa}
+  .badge-gold{background:rgba(212,175,55,.2);color:#d4af37;border:1px solid #d4af37}
+  .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .dash-card{background:rgba(15,23,42,.7);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;position:relative;overflow:hidden}
+  body.light .dash-card{background:#fff}
+  .dash-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--primary)}
+  .dash-card.gold::before{background:var(--gold)}
+  .dash-card.purple::before{background:var(--purple)}
+  .dash-card.danger::before{background:var(--danger)}
+  .dash-card.success::before{background:var(--success)}
+  .dash-card .num{font-size:26px;font-weight:900;color:var(--text);margin-bottom:4px}
+  .dash-card .lbl{font-size:11px;color:var(--muted)}
+  .alert-box{background:rgba(239,68,68,.1);border:1px solid var(--danger);border-radius:11px;padding:13px;margin-bottom:12px;display:flex;align-items:flex-start;gap:12px}
+  .alert-box.warning{background:rgba(245,158,11,.1);border-color:var(--warning)}
+  .alert-box.info{background:rgba(59,130,246,.1);border-color:var(--primary)}
+  .alert-box h3{font-size:13px;margin-bottom:4px}
+  .alert-box p{font-size:12px;color:var(--muted)}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--success);color:#fff;padding:13px 26px;border-radius:11px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transition:.4s;z-index:9999;font-size:13px;max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.error{background:var(--danger)}
+  .section{display:none}
+  .section.active{display:block;animation:fadeIn .35s}
+  .empty-state{text-align:center;padding:35px 20px;color:var(--muted)}
+  .empty-state .icon{font-size:42px;margin-bottom:12px}
+  .chart-box{position:relative;height:270px;margin-top:12px}
+  .actions-cell{display:flex;gap:4px;flex-wrap:wrap}
+  #pinScreen{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+  #pinScreen .pin-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:35px 28px;max-width:420px;width:100%;text-align:center}
+  #pinScreen h2{margin-bottom:15px;font-size:19px}
+  #pinScreen input{text-align:center;font-size:22px;letter-spacing:8px;padding:14px;margin-bottom:12px}
+  .sub-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .sub-tab{padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:700;font-size:12px;background:var(--input);border:1px solid var(--border);color:var(--muted)}
+  .sub-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .attendance-row{display:flex;align-items:center;padding:11px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
+  .attendance-row:last-child{border-bottom:none}
+  .attendance-row .name{flex:1;min-width:130px;font-weight:700}
+  .attendance-row input,.attendance-row select{width:auto;max-width:150px;padding:7px 10px;font-size:12px}
+  .attendance-row .att-input{width:100px}
+  .facility-group{margin-bottom:16px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:rgba(15,23,42,.4)}
+  body.light .facility-group{background:rgba(241,245,249,.5)}
+  .facility-header{padding:12px 16px;background:rgba(59,130,246,.15);border-bottom:2px solid var(--primary);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+  .facility-header .fac-name{font-size:14px;color:var(--primary)}
+  .facility-header .fac-mgr{font-size:11px;color:var(--muted)}
+  .facility-total{padding:10px 16px;background:rgba(16,185,129,.08);border-top:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
+  .other-work-row{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .other-work-row:last-child{border-bottom:none}
+  .other-work-row input{flex:1;min-width:120px;padding:7px 10px;font-size:12px}
+  .report-option{cursor:pointer;padding:14px;border:2px solid var(--border);border-radius:12px;text-align:center;transition:.3s;background:var(--input)}
+  .report-option:hover{border-color:var(--primary)}
+  .report-option.active{border-color:var(--primary);background:rgba(59,130,246,.1)}
+  .report-option .icon{font-size:28px;margin-bottom:6px;display:block}
+  .report-option .title{font-weight:700;font-size:13px;color:var(--text)}
+  .report-preview{background:#fff;color:#000;padding:20px;border-radius:8px;margin-top:16px;border:2px solid var(--border)}
+  .label-edit-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+  .label-edit-row input{flex:1;max-width:300px}
+  .cf-block{margin-bottom:20px;padding:14px;background:var(--input);border-radius:10px;border:1px solid var(--border)}
+  .cf-block-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cf-block-header h3{font-size:13px;color:var(--primary);margin:0}
+  .autocomplete-box{position:relative}
+  .autocomplete-list{position:absolute;top:100%;left:0;right:0;background:var(--bg);border:1px solid var(--primary);border-radius:10px;max-height:200px;overflow-y:auto;z-index:100;margin-top:4px;box-shadow:0 8px 20px rgba(0,0,0,.4);display:none}
+  .autocomplete-list.show{display:block}
+  .autocomplete-item{padding:10px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid var(--border);transition:.2s}
+  .autocomplete-item:last-child{border-bottom:none}
+  .autocomplete-item:hover,.autocomplete-item.active{background:rgba(59,130,246,.2);color:var(--primary)}
+  .participants-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px;background:var(--input);border-radius:10px;min-height:45px;border:1px dashed var(--border)}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(59,130,246,.15);border:1px solid var(--primary);border-radius:20px;font-size:12px;font-weight:700;color:var(--primary)}
+  .chip .chip-x{cursor:pointer;color:var(--danger);font-weight:900;font-size:14px;line-height:1}
+  .print-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+  .print-actions .btn{min-width:160px}
+  @media (max-width:700px){
+    header h1{font-size:14px}
+    .tab{padding:8px 9px;font-size:10px}
+    .card{padding:14px}
+    .dash-card .num{font-size:22px}
+    table{font-size:10px}
+    th,td{padding:6px}
+    .actions-cell{flex-direction:column}
+    .actions-cell .btn{width:100%}
+    .month-nav{width:100%}
+    .month-nav select{min-width:130px;font-size:12px}
+  }
+  /* ============ PRINT STYLES ============ */
+  @page{size:A4 portrait;margin:15mm 10mm 15mm 10mm}
+  #printArea{display:none}
+  @media print{
+    body > *:not(#printArea):not(script){display:none !important}
+    #printArea{display:block !important;position:static !important;width:100% !important;background:#fff !important;color:#000 !important;margin:0 !important;padding:0 !important}
+    html,body{background:#fff !important;background-image:none !important;color:#000 !important;margin:0 !important;padding:0 !important;min-height:auto !important}
+    .print-doc h1,.print-doc h2,.print-doc h3{page-break-after:avoid;break-after:avoid}
+    .print-doc .detail-box,.print-doc .summary-box,.print-doc .grand-total,.print-doc .info-grid,.print-doc .signature-area{page-break-inside:avoid;break-inside:avoid}
+    .print-doc table tr{page-break-inside:avoid;break-inside:avoid}
+    .print-doc table thead{display:table-header-group}
+    .print-doc table tfoot{display:table-footer-group}
+    .print-doc .signature-area{page-break-before:avoid;break-before:avoid}
+    .print-doc *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    .print-doc{box-shadow:none !important;border:2px solid #000 !important;padding:15px !important;background:#fff !important;color:#000 !important}
+    .print-doc .report-header-print{display:flex !important;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;font-size:10pt;font-weight:700}
+    .print-doc .report-header-print .rh-brand{font-size:14pt;font-weight:900}
+    .print-doc .report-header-print .rh-title{color:#444}
+    .print-doc .report-header-print .rh-date{color:#666;font-size:9pt}
+    .print-doc .report-footer-print{display:block !important;margin-top:20px;padding-top:8px;border-top:1px solid #999;text-align:center;font-size:9pt;color:#555}
+  }
+  .report-header-print,.report-footer-print{display:none}
+  /* تنسيق التقرير (شاشة + طباعة) */
+  .print-doc{color:#000;font-family:'Cairo',sans-serif;background:#fff;padding:20px;border-radius:8px}
+  .print-doc h1{text-align:center;font-size:20px;margin-bottom:6px;font-weight:900;border-bottom:3px double #000;padding-bottom:10px}
+  .print-doc .subtitle{text-align:center;font-size:11px;color:#555;margin-bottom:14px}
+  .print-doc .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;padding:12px;background:#f9f9f9;border:1px solid #ccc;border-radius:6px;font-size:12px}
+  .print-doc .info-grid .item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted #ddd;gap:10px}
+  .print-doc .info-grid .item b{color:#333;font-weight:700}
+  .print-doc .info-grid .item span{color:#111;text-align:left}
+  .print-doc h2{font-size:14px;margin:16px 0 8px;background:#e5e5e5;padding:8px 12px;border-radius:4px;border-right:4px solid #333;font-weight:800;color:#000}
+  .print-doc h3{font-size:12px;margin:10px 0 6px;color:#333;border-bottom:1px solid #999;padding-bottom:4px;font-weight:700}
+  .print-doc table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
+  .print-doc table th,.print-doc table td{border:1px solid #333;padding:6px 5px;text-align:center;color:#000}
+  .print-doc table th{background:#dcdcdc;font-weight:800;font-size:11px}
+  .print-doc table tbody tr:nth-child(even){background:#f7f7f7}
+  .print-doc .detail-box{border:1px solid #666;border-radius:6px;padding:12px;margin:10px 0;background:#fafafa}
+  .print-doc .detail-box .detail-title{font-weight:900;font-size:13px;color:#111;background:#e0e0e0;padding:6px 10px;border-radius:4px;margin:-12px -12px 10px -12px;border-bottom:1px solid #999}
+  .print-doc .detail-row{display:flex;padding:5px 0;font-size:11px;border-bottom:1px dotted #ccc;gap:10px}
+  .print-doc .detail-row:last-child{border-bottom:none}
+  .print-doc .detail-row b{min-width:120px;color:#333;font-weight:700}
+  .print-doc .detail-row span{flex:1;color:#111}
+  .print-doc .summary-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0;padding:10px;background:#f0f0f0;border-radius:6px}
+  .print-doc .summary-box>div{text-align:center;padding:8px;background:#fff;border:1px solid #ddd;border-radius:4px}
+  .print-doc .summary-box b{display:block;font-size:10px;color:#666;margin-bottom:4px;font-weight:700}
+  .print-doc .summary-box span{font-weight:900;font-size:14px;color:#000}
+  .print-doc .grand-total{margin:16px 0;padding:12px;background:#e8e8e8;border:2px double #333;border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+  .print-doc .grand-total>div{text-align:center}
+  .print-doc .grand-total b{display:block;font-size:10px;color:#555;margin-bottom:4px;font-weight:700}
+  .print-doc .grand-total span{font-weight:900;font-size:15px;color:#000}
+  .print-doc .grand-total .final{grid-column:1/-1;border-top:2px solid #333;padding-top:8px;margin-top:5px}
+  .print-doc .grand-total .final span{font-size:18px;color:#000}
+  .print-doc .signature-area{margin-top:35px;padding-top:14px;border-top:1px solid #999}
+  .print-doc .signature-block{max-width:400px;margin:0 auto}
+  .print-doc .signature-block p{font-size:12px;margin:12px 0;color:#000;display:flex;align-items:center;gap:10px}
+  .print-doc .sig-line{flex:1;border-bottom:1px solid #000;height:24px}
+</style>
+</head>
+<body>
+
+<div id="pinScreen">
+  <div class="pin-box">
+    <h2>🛡️ الدخول إلى النظام</h2>
+    <p style="color:var(--muted);margin-bottom:12px;font-size:12px">أدخل رمز PIN (افتراضي: 1234)</p>
+    <input type="password" id="pinInput" maxlength="6" placeholder="••••" onkeypress="if(event.key==='Enter')checkPin()">
+    <button class="btn btn-primary btn-lg" style="width:100%" onclick="checkPin()">دخول</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <h1>🛡️ النظام الأمني - المنشآت</h1>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">🌓</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportJSON()">💾 نسخة احتياطية</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">📥 استيراد</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      </div>
+    </div>
+    <div class="month-nav">
+      <button class="btn btn-ghost btn-sm" onclick="prevMonth()">◀</button>
+      <select id="monthSelector" onchange="changeMonth(this.value)"></select>
+      <button class="btn btn-ghost btn-sm" onclick="nextMonth()">▶</button>
+      <button class="btn btn-success btn-sm" onclick="jumpToCurrentMonth()">📅</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="mainTabs">
+    <div class="tab active" data-tab="dashboard" onclick="switchTab('dashboard',this)">📊 لوحة التحكم</div>
+    <div class="tab" data-tab="guards" onclick="switchTab('guards',this)">👮 الأفراد</div>
+    <div class="tab" data-tab="facilities" onclick="switchTab('facilities',this)">🏢 المنشآت</div>
+    <div class="tab" data-tab="attendance" onclick="switchTab('attendance',this)">📅 الدوام الشهري</div>
+    <div class="tab" data-tab="incidents" onclick="switchTab('incidents',this)">🚨 الحوادث</div>
+    <div class="tab" data-tab="custody" onclick="switchTab('custody',this)">🎒 العهد</div>
+    <div class="tab" data-tab="movements" onclick="switchTab('movements',this)">🚁 التحركات</div>
+    <div class="tab" data-tab="reports" onclick="switchTab('reports',this)">📄 التقارير</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings',this)">⚙️ الإعدادات</div>
+    <div class="tab" data-tab="audit" onclick="switchTab('audit',this)">📋 سجل النشاط</div>
+  </div>
+
+  <div class="section active" id="sec-dashboard">
+    <div id="alertsContainer"></div>
+    <div class="dash-grid" style="margin-top:16px">
+      <div class="dash-card"><div class="num" id="stTotalGuards">0</div><div class="lbl">عدد الأفراد</div></div>
+      <div class="dash-card success"><div class="num" id="stTotalFacilities">0</div><div class="lbl">عدد المنشآت</div></div>
+      <div class="dash-card purple"><div class="num" id="stTodayPresent">0</div><div class="lbl">حضور اليوم</div></div>
+      <div class="dash-card gold"><div class="num" id="stMonthFeeding">0</div><div class="lbl">تغذية الشهر</div></div>
+      <div class="dash-card danger"><div class="num" id="stMonthMujahaza">0</div><div class="lbl">مواجهة الشهر</div></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h2>📊 الحضور - آخر 7 أيام</h2><div class="chart-box"><canvas id="chart7days"></canvas></div></div>
+      <div class="card"><h2>💰 مصروف المنشآت هذا الشهر</h2><div id="facilitySpend" style="padding:8px 0"></div></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-guards">
+    <div class="card">
+      <h2>👮 إضافة فرد جديد</h2>
+      <div class="grid">
+        <div><label>الاسم *</label><input id="guardName" placeholder="الاسم الكامل..."></div>
+        <div><label>الكنية</label><input id="guardNickname" placeholder="الكنية (اختياري)..."></div>
+        <div><label>رقم التلفون</label><input id="guardPhone" placeholder="7xxxxxxxx"></div>
+        <div><label>المنشأة</label><select id="guardDefaultFacility"></select></div>
+        <div id="guardCustomFieldsContainer" style="display:contents"></div>
+        <div><label>ملاحظات</label><input id="guardNotes" placeholder="ملاحظات..."></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="clearGuardForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveGuard()">💾 إضافة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 قائمة الأفراد (<span id="guardsCount">0</span>)</h2>
+      <div style="margin-bottom:12px"><input id="guardSearch" placeholder="🔍 بحث بالاسم أو الكنية..." oninput="renderGuards()"></div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>#</th><th>الاسم</th><th>الكنية</th><th>التلفون</th><th>المنشأة</th><th>ملاحظات</th><th>إجراءات</th></tr></thead>
+          <tbody id="guardsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-facilities">
+    <div class="card">
+      <h2>🏢 إضافة منشأة جديدة</h2>
+      <div class="grid">
+        <div><label>اسم المنشأة *</label><input id="facName" placeholder="اسم المنشأة..."></div>
+        <div><label>مسؤول المنشأة</label><input id="facManager" placeholder="اسم المسؤول..."></div>
+        <div><label>رقم المسؤول</label><input id="facManagerPhone" placeholder="7xxxxxxxx"></div>
+        <div id="facCustomFieldsContainer" style="display:contents"></div>
+        <div><label>ملاحظات</label><input id="facNotes" placeholder="ملاحظات..."></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="clearFacForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveFacility()">💾 إضافة</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 قائمة المنشآت (<span id="facilitiesCount">0</span>)</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>#</th><th>اسم المنشأة</th><th>مسؤول المنشأة</th><th>رقم المسؤول</th><th>مصروف الشهر</th><th>ملاحظات</th><th>إجراءات</th></tr></thead>
+          <tbody id="facilitiesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-attendance">
+    <div class="card">
+      <h2>📅 الدوام الشهري</h2>
+      <div class="sub-tabs">
+        <div class="sub-tab active" data-sub="daily" onclick="switchAttSub('daily',this)">📆 إدخال يومي</div>
+        <div class="sub-tab" data-sub="monthly" onclick="switchAttSub('monthly',this)">📊 ملخص شهري</div>
+      </div>
+      <div id="attDaily">
+        <div class="grid" style="margin-bottom:14px">
+          <div><label>اختر التاريخ</label><input type="date" id="attDate" onchange="renderDailyAttendance()"></div>
+          <div><label>توزيع مواجهة على كل الحاضرين</label><input type="number" id="wajhaAll" placeholder="المبلغ للفرد..." value="0"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn btn-warning" style="width:100%" onclick="distributeWajhaAll()">💰 توزيع على كل الحاضرين</button></div>
+        </div>
+        <div id="dailyList"></div>
+        <div id="dailyTotals" style="margin-top:16px"></div>
+      </div>
+      <div id="attMonthly" class="hidden-field"><div id="monthlyList"></div></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-incidents">
+    <div class="card">
+      <h2>🚨 تسجيل حادث</h2>
+      <div class="grid">
+        <div><label>التاريخ *</label><input type="date" id="incDate"></div>
+        <div><label>المنشأة *</label><select id="incFacility" onchange="onIncidentFacilityChange()"></select></div>
+        <div><label>مسؤول المنشأة</label><input id="incManager" placeholder="يُجلب تلقائياً..." readonly style="background:rgba(59,130,246,.08);cursor:not-allowed"></div>
+        <div><label>نوع الحادث *</label><select id="incType" onchange="onIncTypeChange()"></select></div>
+        <div id="incOtherTypeWrap" class="hidden-field"><label>اكتب نوع الحادث *</label><input id="incOtherType" placeholder="نوع الحادث..."></div>
+        <div><label>الحالة</label><select id="incStatus"><option value="مفتوح">مفتوح</option><option value="قيد المعالجة">قيد المعالجة</option><option value="مغلق">مغلق</option></select></div>
+        <div style="grid-column:1/-1"><label>الوصف *</label><textarea id="incDesc" rows="2" placeholder="وصف الحادث..."></textarea></div>
+        <div style="grid-column:1/-1"><label>الإجراء المتخذ</label><textarea id="incAction" rows="2" placeholder="ما تم فعله..."></textarea></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="clearIncForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveIncident()">💾 حفظ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 سجل الحوادث (<span id="incidentsCount">0</span>)</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>#</th><th>التاريخ</th><th>المنشأة</th><th>المسؤول</th><th>النوع</th><th>الحالة</th><th>الوصف</th><th>إجراءات</th></tr></thead>
+          <tbody id="incidentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-custody">
+    <div class="card">
+      <h2>🎒 تسليم عهدة</h2>
+      <div class="grid">
+        <div><label>الفرد *</label><select id="custGuard" onchange="onCustGuardChange()"></select></div>
+        <div><label>المنشأة</label><input id="custFacility" placeholder="من منشأة الفرد..." readonly style="background:rgba(59,130,246,.08);cursor:not-allowed"></div>
+        <div><label>نوع العهدة *</label><select id="custType"></select></div>
+        <div><label>الرقم التسلسلي</label><input id="custSerial"></div>
+        <div><label>تاريخ التسليم *</label><input type="date" id="custDateOut"></div>
+        <div><label>تاريخ الإرجاع</label><input type="date" id="custDateIn"></div>
+        <div><label>الحالة</label><select id="custStatus"><option value="مسلّمة">مسلّمة</option><option value="مُرجعة">مُرجعة</option><option value="تالفة">تالفة</option><option value="مفقودة">مفقودة</option></select></div>
+        <div id="custCustomFieldsContainer" style="display:contents"></div>
+        <div style="grid-column:1/-1"><label>ملاحظات</label><input id="custNotes" placeholder="ملاحظات..."></div>
+      </div>
+      <p style="color:var(--muted);font-size:11px;margin-top:10px">💡 أضف أنواع العهد من الإعدادات → القوائم</p>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="clearCustForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveCustody()">💾 حفظ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 سجل العهد (<span id="custodyCount">0</span>)</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>#</th><th>الفرد</th><th>النوع</th><th>الرقم التسلسلي</th><th>التسليم</th><th>الإرجاع</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="custodyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-movements">
+    <div class="card">
+      <h2>🚁 تسجيل تحرك جديد</h2>
+      <div class="grid">
+        <div><label>اليوم / التاريخ *</label><input type="date" id="movDate"></div>
+        <div><label>الوقت</label><input type="time" id="movTime"></div>
+        <div><label>نوع البلاغ *</label><select id="movReportType"><option value="داخلي">بلاغ داخلي</option><option value="خارجي">بلاغ خارجي</option></select></div>
+        <div><label>رقم البلاغ العملياتي *</label><input id="movReportNum" placeholder="رقم البلاغ..."></div>
+        <div><label>جهة البلاغ *</label><input id="movSource" placeholder="جهة البلاغ..."></div>
+        <div><label>نوع المهمة *</label><input id="movMissionType" placeholder="نوع المهمة..."></div>
+        <div class="autocomplete-box"><label>قائد المهمة *</label><input id="movLeader" placeholder="اكتب اسم القائد..." autocomplete="off"><div class="autocomplete-list" id="movLeaderList"></div></div>
+        <div><label>رقم قائد المهمة</label><input id="movLeaderPhone" placeholder="يُجلب تلقائياً..." readonly style="background:rgba(59,130,246,.08);cursor:not-allowed"></div>
+        <div><label>نوع الوسيلة *</label><input id="movVehicleType" placeholder="سيارة، دراجة، سيراً..."></div>
+        <div><label>اسم سائق الوسيلة</label><input id="movDriver" placeholder="اسم السائق..."></div>
+      </div>
+      <div style="margin-top:16px">
+        <label>إضافة الأفراد المشاركين</label>
+        <div class="autocomplete-box"><input id="movParticipantSearch" placeholder="اكتب بداية اسم الفرد..." autocomplete="off"><div class="autocomplete-list" id="movParticipantList"></div></div>
+        <div class="participants-chips" id="movParticipantsChips"></div>
+      </div>
+      <div style="margin-top:14px">
+        <label>النتائج والأحداث المهمة *</label>
+        <textarea id="movResults" rows="4" placeholder="اكتب النتائج والأحداث..."></textarea>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="clearMovementForm()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveMovement()">💾 حفظ التحرك</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📋 سجل التحركات (<span id="movementsCount">0</span>)</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>#</th><th>التاريخ</th><th>نوع البلاغ</th><th>رقم البلاغ</th><th>نوع المهمة</th><th>القائد</th><th>الوسيلة</th><th>المشاركون</th><th>إجراءات</th></tr></thead>
+          <tbody id="movementsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-reports">
+    <div class="card">
+      <h2>📄 التقارير</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div class="report-option active" data-report="monthly" onclick="selectReport(this)"><span class="icon">📊</span><div class="title">تقرير الدوام الشهري</div></div>
+        <div class="report-option" data-report="daily" onclick="selectReport(this)"><span class="icon">📆</span><div class="title">تقرير دوام يومي</div></div>
+        <div class="report-option" data-report="individual" onclick="selectReport(this)"><span class="icon">👤</span><div class="title">تقرير فردي</div></div>
+        <div class="report-option" data-report="facility" onclick="selectReport(this)"><span class="icon">🏢</span><div class="title">تقرير المنشأة الشامل</div></div>
+        <div class="report-option" data-report="incidents" onclick="selectReport(this)"><span class="icon">🚨</span><div class="title">تقرير الحوادث</div></div>
+        <div class="report-option" data-report="custody" onclick="selectReport(this)"><span class="icon">🎒</span><div class="title">تقرير العهد</div></div>
+        <div class="report-option" data-report="movements" onclick="selectReport(this)"><span class="icon">🚁</span><div class="title">تقرير التحركات</div></div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div><label>📝 عنوان التقرير</label><input id="repTitle" placeholder="اكتب عنوان التقرير..."></div>
+        <div><label>🎯 الهدف من التقرير</label><input id="repObjective" placeholder="اكتب الهدف..."></div>
+        <div><label>الشهر</label><select id="repMonth" onchange="updateReportForm()"></select></div>
+        <div id="repDateField" class="hidden-field"><label>التاريخ</label><input type="date" id="repDate"></div>
+        <div id="repGuardField" class="hidden-field"><label>الفرد</label><select id="repGuard"></select></div>
+        <div id="repFacilityField" class="hidden-field"><label>المنشأة</label><select id="repFacility"></select></div>
+        <div id="repMovementTypeField" class="hidden-field"><label>نوع تقرير التحركات</label><select id="repMovementType"><option value="all">كل التحركات</option><option value="single">تقرير منفرد</option></select></div>
+        <div id="repMovementSingleField" class="hidden-field"><label>اختر التحرك</label><select id="repMovementSingle"></select></div>
+      </div>
+      <div class="print-actions">
+        <button class="btn btn-primary" onclick="previewReport()">👁️ معاينة</button>
+        <button class="btn btn-success" onclick="printPDFReport()">🖨️ طباعة PDF</button>
+        <button class="btn btn-info" onclick="exportWordReport()">📄 تصدير Word</button>
+        <button class="btn btn-warning" onclick="downloadReportCSV()">⬇ CSV</button>
+      </div>
+      <div id="reportPreview"></div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-settings">
+    <div class="card">
+      <h2>✏️ تخصيص المسميات والحقول</h2>
+      <div class="sub-tabs">
+        <div class="sub-tab active" data-set="tabs" onclick="switchSetSub('tabs',this)">التبويبات</div>
+        <div class="sub-tab" data-set="dropdowns" onclick="switchSetSub('dropdowns',this)">القوائم</div>
+        <div class="sub-tab" data-set="custom" onclick="switchSetSub('custom',this)">حقول مخصصة</div>
+      </div>
+      <div id="setTabs"></div>
+      <div id="setDropdowns" class="hidden-field"></div>
+      <div id="setCustom" class="hidden-field"></div>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="saveLabels()">💾 حفظ</button>
+        <button class="btn btn-ghost" onclick="resetLabels()">🔄 استعادة الافتراضي</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🔐 تغيير رمز PIN</h2>
+      <div class="grid">
+        <div><label>الرمز الحالي</label><input type="password" id="oldPin" maxlength="6"></div>
+        <div><label>الرمز الجديد</label><input type="password" id="newPin" maxlength="6"></div>
+        <div><label>التأكيد</label><input type="password" id="confirmPin" maxlength="6"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:14px" onclick="changePin()">تغيير</button>
+    </div>
+    <div class="card">
+      <h2>🗄️ إدارة البيانات</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-warning" onclick="exportJSON()">💾 نسخة احتياطية</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">📥 استيراد</button>
+        <button class="btn btn-danger" onclick="clearAllData()">🗑 حذف كل البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sec-audit">
+    <div class="card">
+      <h2>📋 سجل النشاط</h2>
+      <button class="btn btn-ghost btn-sm" onclick="clearAudit()" style="margin-bottom:12px">🗑 مسح</button>
+      <div id="auditList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div class="toast" id="toast">تمت العملية</div>
+
+<!-- ⬇️ تابع الجزء الثاني ⬇️ --><script>
+const STORE = 'sec_v6_';
+const DEFAULT_LABELS = {
+  tabs: {dashboard:'لوحة التحكم',guards:'الأفراد',facilities:'المنشآت',attendance:'الدوام الشهري',incidents:'الحوادث',custody:'العهد',movements:'التحركات',reports:'التقارير',settings:'الإعدادات',audit:'سجل النشاط'},
+  dropdowns: {
+    incidentTypes:['سرقة','اقتحام','حريق','مشاجرة','إصابة','تهديد'],
+    custodyTypes:[],
+    incidentStatuses:['مفتوح','قيد المعالجة','مغلق']
+  },
+  customFields: {guards:[],facilities:[],custody:[]}
+};
+
+let data = JSON.parse(localStorage.getItem(STORE+'data') || 'null') || {
+  labels: JSON.parse(JSON.stringify(DEFAULT_LABELS)),
+  guards: [], facilities: [], monthlyData: {}, incidents: [], custody: [], movements: [], auditLog: []
+};
+
+let currentMonth = localStorage.getItem(STORE+'month') || getCurrentMonthKey();
+let currentTab = sessionStorage.getItem(STORE+'tab') || 'dashboard';
+let attSub = 'daily'; let setSub = 'tabs'; let currentReportType = 'monthly';
+let chart1=null;
+let movementParticipants=[];
+
+function saveDB(){localStorage.setItem(STORE+'data',JSON.stringify(data));localStorage.setItem(STORE+'month',currentMonth);}
+function log(action,details){data.auditLog.unshift({action,details,time:nowStr()});if(data.auditLog.length>500)data.auditLog=data.auditLog.slice(0,500);saveDB();}
+function toast(msg,isErr){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show'+(isErr?' error':'');setTimeout(()=>t.classList.remove('show'),3000);}
+function todayISO(){return new Date().toISOString().slice(0,10);}
+function nowStr(){return new Date().toLocaleString('ar-EG',{hour12:true});}
+function formatMoney(n){return Number(n||0).toLocaleString('ar-YE');}
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function getCurrentMonthKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function getMonthLabel(key){if(!key)return'';const[y,m]=key.split('-');return new Date(parseInt(y),parseInt(m)-1,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'});}
+function getGuardDisplayName(g){if(!g)return'';return g.nickname?`${g.name} (${g.nickname})`:g.name;}
+
+/* ============ Month ============ */
+function initMonthSelector(){
+  if(!data.monthlyData[currentMonth]){data.monthlyData[currentMonth]={attendance:{}};saveDB();}
+  const allKeys=Object.keys(data.monthlyData).sort();
+  const sel=document.getElementById('monthSelector');
+  const rSel=document.getElementById('repMonth');
+  sel.innerHTML=allKeys.map(k=>`<option value="${k}"${k===currentMonth?' selected':''}>${getMonthLabel(k)}</option>`).join('');
+  rSel.innerHTML=allKeys.map(k=>`<option value="${k}"${k===currentMonth?' selected':''}>${getMonthLabel(k)}</option>`).join('');
+}
+function changeMonth(key){
+  currentMonth=key;
+  if(!data.monthlyData[key])data.monthlyData[key]={attendance:{}};
+  saveDB();initMonthSelector();refreshCurrentTab();
+}
+function prevMonth(){const[y,m]=currentMonth.split('-').map(Number);const d=new Date(y,m-2,1);changeMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+function nextMonth(){const[y,m]=currentMonth.split('-').map(Number);const d=new Date(y,m,1);changeMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+function jumpToCurrentMonth(){changeMonth(getCurrentMonthKey());}
+function getMonthAtt(){return (data.monthlyData[currentMonth]?.attendance)||{};}
+function getDayData(date){
+  const att=getMonthAtt();
+  if(!att[date])att[date]={guards:{},otherWorks:[]};
+  if(!att[date].guards)att[date].guards={};
+  if(!att[date].otherWorks)att[date].otherWorks=[];
+  return att[date];
+}
+
+/* ============ Auth ============ */
+function checkPin(){
+  const pin=document.getElementById('pinInput').value;
+  if(pin===(localStorage.getItem(STORE+'pin')||'1234')){document.getElementById('pinScreen').style.display='none';initApp();}
+  else{toast('❌ رمز خاطئ',true);document.getElementById('pinInput').value='';}
+}
+function changePin(){
+  const o=document.getElementById('oldPin').value,n=document.getElementById('newPin').value,c=document.getElementById('confirmPin').value;
+  if(o!==(localStorage.getItem(STORE+'pin')||'1234'))return toast('❌ الرمز الحالي خاطئ',true);
+  if(n.length<4)return toast('⚠️ 4 أرقام على الأقل',true);
+  if(n!==c)return toast('❌ التأكيد غير مطابق',true);
+  localStorage.setItem(STORE+'pin',n);toast('✅ تم التغيير');
+  ['oldPin','newPin','confirmPin'].forEach(i=>document.getElementById(i).value='');
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem(STORE+'theme',document.body.classList.contains('light')?'light':'dark');
+  refreshCurrentTab();
+}
+
+/* ============ Tabs ============ */
+function switchTab(name,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('sec-'+name).classList.add('active');
+  currentTab=name;sessionStorage.setItem(STORE+'tab',name);
+  refreshCurrentTab();
+}
+function refreshCurrentTab(){
+  if(currentTab==='dashboard')renderDashboard();
+  else if(currentTab==='guards'){fillSelects();renderGuards();}
+  else if(currentTab==='facilities')renderFacilities();
+  else if(currentTab==='attendance'){if(attSub==='daily')renderDailyAttendance();else renderMonthlyAttendance();}
+  else if(currentTab==='incidents'){fillSelects();renderIncidents();}
+  else if(currentTab==='custody'){fillSelects();renderCustody();}
+  else if(currentTab==='movements'){fillSelects();renderMovements();}
+  else if(currentTab==='reports')updateReportForm();
+  else if(currentTab==='settings')renderSettings();
+  else if(currentTab==='audit')renderAudit();
+}
+
+/* ============ Custom Fields ============ */
+function renderCustomFieldsInForm(entity, prefix){
+  const container=document.getElementById(prefix+'CustomFieldsContainer');
+  if(!container)return;
+  const fields=(data.labels.customFields[entity]||[]).filter(f=>f.label&&f.label.trim());
+  container.innerHTML=fields.map(f=>`<div><label>${escapeHtml(f.label)}</label><input id="${prefix}_${f.key}" data-cf-key="${f.key}" placeholder="${escapeHtml(f.label)}"></div>`).join('');
+}
+function collectCustomValues(entity, prefix){
+  const custom={};
+  (data.labels.customFields[entity]||[]).forEach(f=>{
+    if(!f.label||!f.label.trim())return;
+    const el=document.getElementById(prefix+'_'+f.key);
+    if(el)custom[f.key]=el.value.trim();
+  });
+  return custom;
+}
+function clearCustomValues(prefix){
+  const container=document.getElementById(prefix+'CustomFieldsContainer');
+  if(!container)return;
+  container.querySelectorAll('input').forEach(el=>el.value='');
+}
+function refreshAllCustomFields(){
+  renderCustomFieldsInForm('guards','guard');
+  renderCustomFieldsInForm('facilities','fac');
+  renderCustomFieldsInForm('custody','cust');
+}
+
+/* ============ Guards ============ */
+function clearGuardForm(){
+  ['guardName','guardNickname','guardPhone','guardNotes'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  document.getElementById('guardDefaultFacility').value='';
+  clearCustomValues('guard');
+}
+function saveGuard(){
+  const name=document.getElementById('guardName').value.trim();
+  if(!name)return toast('⚠️ أدخل اسم الفرد',true);
+  if(data.guards.find(g=>g.name===name))return toast('⚠️ الاسم موجود',true);
+  const g={
+    id:Date.now(),name,
+    nickname:document.getElementById('guardNickname').value.trim(),
+    phone:document.getElementById('guardPhone').value.trim(),
+    defaultFacilityId:document.getElementById('guardDefaultFacility').value||'',
+    notes:document.getElementById('guardNotes').value.trim(),
+    custom:collectCustomValues('guards','guard'),
+    createdAt:nowStr()
+  };
+  data.guards.push(g);saveDB();log('إضافة فرد',getGuardDisplayName(g));
+  clearGuardForm();renderGuards();fillSelects();toast('✅ تم');
+}
+function renderGuards(){
+  const q=(document.getElementById('guardSearch').value||'').toLowerCase();
+  const list=data.guards.filter(g=>!q||g.name.toLowerCase().includes(q)||(g.nickname||'').toLowerCase().includes(q));
+  document.getElementById('guardsCount').textContent=data.guards.length;
+  const tbody=document.getElementById('guardsBody');
+  if(!list.length){tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><div class="icon">👮</div><p>لا يوجد أفراد</p></div></td></tr>';return;}
+  tbody.innerHTML=list.map((g,i)=>{
+    const fac=data.facilities.find(f=>f.id==g.defaultFacilityId);
+    return `<tr><td>${i+1}</td><td><b>${escapeHtml(g.name)}</b></td><td>${escapeHtml(g.nickname||'—')}</td><td>${escapeHtml(g.phone||'—')}</td><td>${fac?escapeHtml(fac.name):'—'}</td><td style="color:var(--muted);font-size:11px">${escapeHtml(g.notes||'—')}</td><td><div class="actions-cell"><button class="btn btn-warning btn-sm" onclick="editGuard(${g.id})">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteGuard(${g.id})">🗑</button></div></td></tr>`;
+  }).join('');
+}
+function editGuard(id){
+  const g=data.guards.find(x=>x.id===id);if(!g)return;
+  const newName=prompt('اسم الفرد:',g.name);if(newName===null)return;
+  const nickname=prompt('الكنية:',g.nickname||'');if(nickname===null)return;
+  const phone=prompt('رقم التلفون:',g.phone||'');if(phone===null)return;
+  const notes=prompt('ملاحظات:',g.notes||'');if(notes===null)return;
+  if(!newName.trim())return toast('⚠️ الاسم فارغ',true);
+  g.name=newName.trim();g.nickname=nickname.trim();g.phone=phone.trim();g.notes=notes.trim();
+  saveDB();log('تعديل فرد',getGuardDisplayName(g));renderGuards();fillSelects();toast('✅ تم');
+}
+function deleteGuard(id){
+  const g=data.guards.find(x=>x.id===id);if(!g)return;
+  if(!confirm(`حذف الفرد "${getGuardDisplayName(g)}"؟`))return;
+  data.guards=data.guards.filter(x=>x.id!==id);
+  Object.keys(data.monthlyData).forEach(m=>{
+    const att=data.monthlyData[m].attendance||{};
+    Object.keys(att).forEach(d=>{if(att[d].guards)delete att[d].guards[String(id)];});
+  });
+  saveDB();log('حذف فرد',getGuardDisplayName(g));renderGuards();fillSelects();toast('🗑 تم');
+}
+
+/* ============ Facilities ============ */
+function clearFacForm(){
+  ['facName','facManager','facManagerPhone','facNotes'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  clearCustomValues('fac');
+}
+function saveFacility(){
+  const name=document.getElementById('facName').value.trim();
+  if(!name)return toast('⚠️ أدخل اسم المنشأة',true);
+  if(data.facilities.find(f=>f.name===name))return toast('⚠️ الاسم موجود',true);
+  const f={
+    id:Date.now(),name,
+    manager:document.getElementById('facManager').value.trim(),
+    managerPhone:document.getElementById('facManagerPhone').value.trim(),
+    notes:document.getElementById('facNotes').value.trim(),
+    custom:collectCustomValues('facilities','fac'),
+    createdAt:nowStr()
+  };
+  data.facilities.push(f);saveDB();log('إضافة منشأة',name);
+  clearFacForm();renderFacilities();fillSelects();toast('✅ تم');
+}
+function getFacilitySpend(facId, monthKey){
+  const att=(data.monthlyData[monthKey||currentMonth]?.attendance)||{};
+  let total=0;
+  Object.values(att).forEach(day=>{
+    const guards=day.guards||{};
+    Object.entries(guards).forEach(([gid,rec])=>{
+      const g=data.guards.find(x=>x.id==gid);
+      if(g&&String(g.defaultFacilityId)===String(facId))total+=(rec.feeding||0)+(rec.mujahaza||0);
+    });
+  });
+  return total;
+}
+function renderFacilities(){
+  document.getElementById('facilitiesCount').textContent=data.facilities.length;
+  const tbody=document.getElementById('facilitiesBody');
+  if(!data.facilities.length){tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><div class="icon">🏢</div><p>لا توجد منشآت</p></div></td></tr>';return;}
+  tbody.innerHTML=data.facilities.map((f,i)=>{
+    const spent=getFacilitySpend(f.id);
+    return `<tr><td>${i+1}</td><td><b>${escapeHtml(f.name)}</b></td><td>${escapeHtml(f.manager||'—')}</td><td>${escapeHtml(f.managerPhone||'—')}</td><td style="color:var(--warning);font-weight:bold">${formatMoney(spent)}</td><td style="color:var(--muted);font-size:11px">${escapeHtml(f.notes||'—')}</td><td><div class="actions-cell"><button class="btn btn-warning btn-sm" onclick="editFacility(${f.id})">✏️</button><button class="btn btn-danger btn-sm" onclick="deleteFacility(${f.id})">🗑</button></div></td></tr>`;
+  }).join('');
+}
+function editFacility(id){
+  const f=data.facilities.find(x=>x.id===id);if(!f)return;
+  const name=prompt('اسم المنشأة:',f.name);if(name===null)return;
+  const manager=prompt('مسؤول المنشأة:',f.manager||'');if(manager===null)return;
+  const phone=prompt('رقم المسؤول:',f.managerPhone||'');if(phone===null)return;
+  const notes=prompt('ملاحظات:',f.notes||'');if(notes===null)return;
+  if(!name.trim())return toast('⚠️ الاسم فارغ',true);
+  f.name=name.trim();f.manager=manager.trim();f.managerPhone=phone.trim();f.notes=notes.trim();
+  saveDB();log('تعديل منشأة',f.name);renderFacilities();fillSelects();toast('✅ تم');
+}
+function deleteFacility(id){
+  const f=data.facilities.find(x=>x.id===id);if(!f)return;
+  if(!confirm(`حذف المنشأة "${f.name}"؟\nسيتم فصل الحراس المرتبطين بها.`))return;
+  data.facilities=data.facilities.filter(x=>x.id!==id);
+  data.guards.forEach(g=>{if(String(g.defaultFacilityId)===String(id))g.defaultFacilityId='';});
+  saveDB();log('حذف منشأة',f.name);renderFacilities();fillSelects();toast('🗑 تم');
+}
+
+/* ============ Fill Selects ============ */
+function fillSelects(){
+  const facOpts=data.facilities.map(f=>`<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+  const guardOpts=data.guards.map(g=>`<option value="${g.id}">${escapeHtml(getGuardDisplayName(g))}</option>`).join('');
+  const incTypeOpts=(data.labels.dropdowns.incidentTypes||[]).map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')+'<option value="__other__">أخرى</option>';
+  const custTypeOpts=(data.labels.dropdowns.custodyTypes||[]).map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  const incFac=document.getElementById('incFacility');if(incFac)incFac.innerHTML='<option value="">— اختر —</option>'+facOpts;
+  const custG=document.getElementById('custGuard');if(custG)custG.innerHTML='<option value="">— اختر —</option>'+guardOpts;
+  const incT=document.getElementById('incType');if(incT)incT.innerHTML='<option value="">— اختر —</option>'+incTypeOpts;
+  const custT=document.getElementById('custType');
+  if(custT){custT.innerHTML=custTypeOpts||'<option value="">— أضف أنواعاً من الإعدادات —</option>';}
+  const rG=document.getElementById('repGuard');if(rG)rG.innerHTML=guardOpts;
+  const rF=document.getElementById('repFacility');if(rF)rF.innerHTML=facOpts;
+  const gd=document.getElementById('guardDefaultFacility');
+  if(gd)gd.innerHTML='<option value="">— بدون —</option>'+facOpts;
+  const rm=document.getElementById('repMovementSingle');
+  if(rm)rm.innerHTML=data.movements.map(m=>`<option value="${m.id}">${escapeHtml(m.reportNum)} - ${escapeHtml(m.missionType)} (${m.date})</option>`).join('');
+}
+
+/* ============ Attendance ============ */
+function switchAttSub(sub,el){
+  attSub=sub;
+  document.querySelectorAll('#sec-attendance .sub-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('attDaily').classList.toggle('hidden-field',sub!=='daily');
+  document.getElementById('attMonthly').classList.toggle('hidden-field',sub!=='monthly');
+  if(sub==='daily')renderDailyAttendance();else renderMonthlyAttendance();
+}
+function distributeWajhaAll(){
+  const amount=parseFloat(document.getElementById('wajhaAll').value)||0;
+  if(amount<=0)return toast('⚠️ أدخل المبلغ أولاً',true);
+  const date=document.getElementById('attDate').value;
+  if(!date)return toast('⚠️ اختر التاريخ',true);
+  const day=getDayData(date);
+  let count=0;
+  data.guards.forEach(g=>{
+    const rec=day.guards[String(g.id)]||{present:false,feeding:0,mujahaza:0,notes:''};
+    if(!rec.present)return;
+    rec.mujahaza=amount;
+    day.guards[String(g.id)]=rec;
+    count++;
+  });
+  saveDB();renderDailyAttendance();
+  toast(`✅ تم توزيع ${formatMoney(amount)} على ${count} حاضر`);
+}
+function renderDailyAttendance(){
+  const dateEl=document.getElementById('attDate');
+  if(!dateEl.value)dateEl.value=todayISO();
+  const date=dateEl.value;
+  if(!date.startsWith(currentMonth)){
+    const m=date.slice(0,7);
+    if(!data.monthlyData[m])data.monthlyData[m]={attendance:{}};
+    currentMonth=m;initMonthSelector();saveDB();
+  }
+  const day=getDayData(date);
+  const list=document.getElementById('dailyList');
+  if(!data.facilities.length){list.innerHTML='<div class="empty-state"><div class="icon">🏢</div><p>أضف منشآت أولاً</p></div>';document.getElementById('dailyTotals').innerHTML='';return;}
+  let html='';
+  data.facilities.forEach(fac=>{
+    const facGuards=data.guards.filter(g=>String(g.defaultFacilityId)===String(fac.id));
+    if(!facGuards.length)return;
+    let facFeed=0,facMuj=0;
+    let rowsHtml='';
+    facGuards.forEach(g=>{
+      const rec=day.guards[String(g.id)]||{present:false,feeding:0,mujahaza:0,notes:''};
+      facFeed+=(rec.feeding||0);facMuj+=(rec.mujahaza||0);
+      rowsHtml+=`<div class="attendance-row">
+        <div class="name">${escapeHtml(getGuardDisplayName(g))}</div>
+        <button class="toggle-switch ${rec.present?'on':''}" onclick="togglePresent(${g.id})" style="position:relative;width:52px;height:28px;background:${rec.present?'var(--success)':'#475569'};border-radius:14px;cursor:pointer;border:none"><span style="position:absolute;top:3px;${rec.present?'right:27px':'right:3px'};width:22px;height:22px;background:#fff;border-radius:50%;transition:.3s"></span></button>
+        <span class="badge ${rec.present?'badge-yes':'badge-no'}" style="min-width:60px;text-align:center">${rec.present?'حاضر':'غائب'}</span>
+        <input type="number" class="att-input" placeholder="تغذية" value="${rec.feeding||0}" onchange="updateAtt(${g.id},'feeding',parseFloat(this.value)||0)">
+        <input type="number" class="att-input" placeholder="مواجهة" value="${rec.mujahaza||0}" onchange="updateAtt(${g.id},'mujahaza',parseFloat(this.value)||0)">
+        <input type="text" placeholder="ملاحظات..." value="${escapeHtml(rec.notes||'')}" onchange="updateAtt(${g.id},'notes',this.value)" style="flex:1;min-width:100px;max-width:none">
+      </div>`;
+    });
+    html+=`<div class="facility-group">
+      <div class="facility-header"><span class="fac-name">🏢 ${escapeHtml(fac.name)}</span><span class="fac-mgr">${fac.manager?'مسؤول: '+escapeHtml(fac.manager):''} ${fac.managerPhone?' - '+escapeHtml(fac.managerPhone):''}</span></div>
+      ${rowsHtml}
+      <div class="facility-total"><span>📊 إجمالي المنشأة:</span><span>تغذية ${formatMoney(facFeed)} | مواجهة ${formatMoney(facMuj)} | إجمالي ${formatMoney(facFeed+facMuj)}</span></div>
+    </div>`;
+  });
+  html+=`<div class="facility-group" style="border-color:var(--gold)">
+    <div class="facility-header" style="background:rgba(212,175,55,.15);border-bottom-color:var(--gold)"><span class="fac-name" style="color:var(--gold)">📌 أعمال أخرى</span><button class="btn btn-success btn-sm" onclick="addOtherWork('${date}')">+ إضافة عمل</button></div>
+    <div id="otherWorksList">${renderOtherWorks(date)}</div>
+    <div class="facility-total" style="background:rgba(212,175,55,.08)"><span>📊 إجمالي أعمال أخرى:</span><span id="otherWorksTotal">${formatMoney((day.otherWorks||[]).reduce((s,w)=>s+(w.amount||0),0))}</span></div>
+  </div>`;
+  list.innerHTML=html;
+  let totalFeed=0,totalMuj=0,presentCount=0;
+  Object.values(day.guards||{}).forEach(r=>{totalFeed+=(r.feeding||0);totalMuj+=(r.mujahaza||0);if(r.present)presentCount++;});
+  const totalOther=(day.otherWorks||[]).reduce((s,w)=>s+(w.amount||0),0);
+  const grand=totalFeed+totalMuj+totalOther;
+  document.getElementById('dailyTotals').innerHTML=`
+    <div class="grand-total"><div><b>عدد الحاضرين</b><span>${presentCount}</span></div><div><b>إجمالي التغذية</b><span>${formatMoney(totalFeed)}</span></div><div><b>إجمالي المواجهة</b><span>${formatMoney(totalMuj)}</span></div><div><b>إجمالي أعمال أخرى</b><span>${formatMoney(totalOther)}</span></div><div class="final"><b>الإجمالي الكلي لليوم</b><span>${formatMoney(grand)} ر.ي</span></div></div>`;
+}
+function renderOtherWorks(date){
+  const day=getDayData(date);
+  const works=day.otherWorks||[];
+  if(!works.length)return '<p style="text-align:center;padding:16px;color:var(--muted);font-size:12px">لا توجد أعمال أخرى مسجلة لهذا اليوم</p>';
+  return works.map((w,i)=>`<div class="other-work-row"><span style="font-weight:800;color:var(--muted);min-width:30px">${i+1}</span><input type="text" value="${escapeHtml(w.title||'')}" placeholder="الجهة/العمل..." onchange="updateOtherWork('${date}',${w.id},'title',this.value)"><input type="number" value="${w.amount||0}" placeholder="المبلغ..." onchange="updateOtherWork('${date}',${w.id},'amount',parseFloat(this.value)||0)" style="max-width:130px"><input type="text" value="${escapeHtml(w.notes||'')}" placeholder="ملاحظات..." onchange="updateOtherWork('${date}',${w.id},'notes',this.value)"><button class="btn btn-danger btn-sm" onclick="deleteOtherWork('${date}',${w.id})">🗑</button></div>`).join('');
+}
+function addOtherWork(date){const day=getDayData(date);day.otherWorks.push({id:Date.now(),title:'',amount:0,notes:''});saveDB();renderDailyAttendance();}
+function updateOtherWork(date,id,field,val){const day=getDayData(date);const w=day.otherWorks.find(x=>x.id===id);if(w){w[field]=val;saveDB();}if(field==='amount'){const total=(day.otherWorks||[]).reduce((s,x)=>s+(x.amount||0),0);const el=document.getElementById('otherWorksTotal');if(el)el.textContent=formatMoney(total);renderDailyAttendance();}}
+function deleteOtherWork(date,id){const day=getDayData(date);day.otherWorks=day.otherWorks.filter(x=>x.id!==id);saveDB();renderDailyAttendance();toast('🗑 تم');}
+function updateAtt(guardId,field,val){
+  const date=document.getElementById('attDate').value;
+  const day=getDayData(date);
+  const cur=day.guards[String(guardId)]||{present:false,feeding:0,mujahaza:0,notes:''};
+  cur[field]=val;day.guards[String(guardId)]=cur;saveDB();renderDailyAttendance();
+}
+function togglePresent(guardId){
+  const date=document.getElementById('attDate').value;
+  const day=getDayData(date);
+  const cur=day.guards[String(guardId)]||{present:false,feeding:0,mujahaza:0,notes:''};
+  cur.present=!cur.present;day.guards[String(guardId)]=cur;saveDB();renderDailyAttendance();
+}
+function renderMonthlyAttendance(){
+  const att=getMonthAtt();
+  const list=document.getElementById('monthlyList');
+  if(!data.guards.length){list.innerHTML='<div class="empty-state"><div class="icon">👮</div><p>لا يوجد أفراد</p></div>';return;}
+  const guardStats={};
+  data.guards.forEach(g=>{guardStats[g.id]={days:0,feeding:0,mujahaza:0};});
+  const otherStats={};
+  Object.values(att).forEach(day=>{
+    Object.entries(day.guards||{}).forEach(([gid,rec])=>{
+      if(!guardStats[gid])guardStats[gid]={days:0,feeding:0,mujahaza:0};
+      if(rec.present)guardStats[gid].days++;
+      guardStats[gid].feeding+=(rec.feeding||0);
+      guardStats[gid].mujahaza+=(rec.mujahaza||0);
+    });
+    (day.otherWorks||[]).forEach(w=>{
+      const k=w.title||'غير محدد';
+      if(!otherStats[k])otherStats[k]={count:0,total:0};
+      otherStats[k].count++;otherStats[k].total+=(w.amount||0);
+    });
+  });
+  let totalFeed=0,totalMuj=0;
+  Object.values(guardStats).forEach(s=>{totalFeed+=s.feeding;totalMuj+=s.mujahaza;});
+  const otherTotal=Object.values(otherStats).reduce((s,x)=>s+x.total,0);
+  let html=`<div class="grand-total" style="margin-bottom:14px"><div><b>إجمالي التغذية</b><span>${formatMoney(totalFeed)}</span></div><div><b>إجمالي المواجهة</b><span>${formatMoney(totalMuj)}</span></div><div><b>إجمالي أعمال أخرى</b><span>${formatMoney(otherTotal)}</span></div><div class="final"><b>الإجمالي الكلي للشهر</b><span>${formatMoney(totalFeed+totalMuj+otherTotal)} ر.ي</span></div></div>`;
+  html+='<h3 style="font-size:13px;color:var(--primary);margin:14px 0 8px">تفصيل حسب المنشأة:</h3><div class="table-container"><table><thead><tr><th>المنشأة</th><th>المسؤول</th><th>أيام الحضور</th><th>تغذية</th><th>مواجهة</th><th>الإجمالي</th></tr></thead><tbody>';
+  data.facilities.forEach(f=>{
+    let days=0,feed=0,muj=0;
+    data.guards.filter(g=>String(g.defaultFacilityId)===String(f.id)).forEach(g=>{
+      const s=guardStats[g.id]||{days:0,feeding:0,mujahaza:0};
+      days+=s.days;feed+=s.feeding;muj+=s.mujahaza;
+    });
+    html+=`<tr><td><b>${escapeHtml(f.name)}</b></td><td>${escapeHtml(f.manager||'—')}</td><td>${days}</td><td>${formatMoney(feed)}</td><td>${formatMoney(muj)}</td><td style="color:var(--warning);font-weight:bold">${formatMoney(feed+muj)}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  if(Object.keys(otherStats).length){
+    html+='<h3 style="font-size:13px;color:var(--gold);margin:14px 0 8px">📌 أعمال أخرى:</h3><div class="table-container"><table><thead><tr><th>العمل/الجهة</th><th>عدد الأيام</th><th>الإجمالي</th></tr></thead><tbody>';
+    Object.entries(otherStats).forEach(([title,s])=>{html+=`<tr><td>${escapeHtml(title)}</td><td>${s.count}</td><td style="color:var(--warning);font-weight:bold">${formatMoney(s.total)}</td></tr>`;});
+    html+='</tbody></table></div>';
+  }
+  html+='<h3 style="font-size:13px;color:var(--primary);margin:14px 0 8px">تفصيل حسب الفرد:</h3><div class="table-container"><table><thead><tr><th>الفرد</th><th>المنشأة</th><th>أيام الحضور</th><th>تغذية</th><th>مواجهة</th><th>الإجمالي</th></tr></thead><tbody>';
+  data.guards.forEach(g=>{
+    const s=guardStats[g.id]||{days:0,feeding:0,mujahaza:0};
+    const fac=data.facilities.find(f=>f.id==g.defaultFacilityId);
+    html+=`<tr><td><b>${escapeHtml(getGuardDisplayName(g))}</b></td><td>${fac?escapeHtml(fac.name):'—'}</td><td>${s.days}</td><td>${formatMoney(s.feeding)}</td><td>${formatMoney(s.mujahaza)}</td><td style="color:var(--primary);font-weight:bold">${formatMoney(s.feeding+s.mujahaza)}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  list.innerHTML=html;
+}
+
+/* ⬇️ تابع الجزء الثالث ⬇️ */
+</script><script>
+/* ============ Incidents ============ */
+function onIncidentFacilityChange(){const facId=document.getElementById('incFacility').value;const fac=data.facilities.find(f=>f.id==facId);document.getElementById('incManager').value=fac?fac.manager||'':'';}
+function onIncTypeChange(){const val=document.getElementById('incType').value;document.getElementById('incOtherTypeWrap').classList.toggle('hidden-field',val!=='__other__');}
+function clearIncForm(){['incDesc','incAction','incOtherType'].forEach(i=>document.getElementById(i).value='');document.getElementById('incDate').value=todayISO();document.getElementById('incOtherTypeWrap').classList.add('hidden-field');}
+function saveIncident(){
+  const date=document.getElementById('incDate').value,facId=document.getElementById('incFacility').value;
+  let type=document.getElementById('incType').value;
+  const desc=document.getElementById('incDesc').value.trim();
+  if(!date||!facId||!type||!desc)return toast('⚠️ أكمل الحقول',true);
+  let isOther=false;
+  if(type==='__other__'){const other=document.getElementById('incOtherType').value.trim();if(!other)return toast('⚠️ اكتب نوع الحادث',true);type=other;isOther=true;}
+  const fac=data.facilities.find(f=>f.id==facId);
+  data.incidents.unshift({id:Date.now(),date,facilityId:facId,facilityName:fac?fac.name:'',facilityManager:fac?fac.manager||'':'',type,isOtherType:isOther,description:desc,action:document.getElementById('incAction').value.trim(),status:document.getElementById('incStatus').value,createdAt:nowStr()});
+  saveDB();log('تسجيل حادث',`${fac?.name||''} - ${type}`);clearIncForm();renderIncidents();toast('✅ تم');
+}
+function renderIncidents(){
+  document.getElementById('incidentsCount').textContent=data.incidents.length;
+  const tbody=document.getElementById('incidentsBody');
+  if(!data.incidents.length){tbody.innerHTML='<tr><td colspan="8"><div class="empty-state"><div class="icon">🚨</div><p>لا توجد حوادث</p></div></td></tr>';return;}
+  tbody.innerHTML=data.incidents.map((x,i)=>{
+    const cls=x.status==='مغلق'?'badge-yes':x.status==='قيد المعالجة'?'badge-warn':'badge-no';
+    return `<tr><td>${i+1}</td><td>${x.date}</td><td>${escapeHtml(x.facilityName)}</td><td>${escapeHtml(x.facilityManager||'—')}</td><td><span class="badge badge-info">${escapeHtml(x.type)}</span></td><td><span class="badge ${cls}">${x.status}</span></td><td style="color:var(--muted);font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis">${escapeHtml(x.description)}</td><td><div class="actions-cell"><button class="btn btn-success btn-sm" onclick="printIncidentPDF(${x.id})" title="طباعة PDF">🖨️</button><button class="btn btn-info btn-sm" onclick="exportIncidentWord(${x.id})" title="تصدير Word">📄</button><button class="btn btn-danger btn-sm" onclick="deleteIncident(${x.id})">🗑</button></div></td></tr>`;
+  }).join('');
+}
+function deleteIncident(id){if(!confirm('حذف الحادث؟'))return;data.incidents=data.incidents.filter(x=>x.id!==id);saveDB();log('حذف حادث','');renderIncidents();toast('🗑');}
+function renderIncidentDetail(x){
+  return `<div class="print-doc">
+    <div class="report-header-print"><div class="rh-brand">المنشآت</div><div class="rh-title">تقرير حادث أمني</div><div class="rh-date">${nowStr()}</div></div>
+    <h1>تقرير حادث أمني</h1>
+    <p class="subtitle">${nowStr()}</p>
+    <div class="info-grid">
+      <div class="item"><b>التاريخ:</b><span>${x.date}</span></div>
+      <div class="item"><b>المنشأة:</b><span>${escapeHtml(x.facilityName)}</span></div>
+      <div class="item"><b>مسؤول المنشأة:</b><span>${escapeHtml(x.facilityManager||'—')}</span></div>
+      <div class="item"><b>نوع الحادث:</b><span>${escapeHtml(x.type)}</span></div>
+      <div class="item"><b>الحالة:</b><span>${x.status}</span></div>
+    </div>
+    <h2>📝 الوصف</h2>
+    <div class="detail-box"><div style="white-space:pre-wrap;line-height:1.9">${escapeHtml(x.description)}</div></div>
+    ${x.action?`<h2>🛠️ الإجراء المتخذ</h2><div class="detail-box"><div style="white-space:pre-wrap;line-height:1.9">${escapeHtml(x.action)}</div></div>`:''}
+    ${buildSignatureHTML()}
+    <div class="report-footer-print">— نهاية التقرير —</div>
+  </div>`;
+}
+function printIncidentPDF(id){const x=data.incidents.find(c=>c.id===id);if(!x)return;printPDF(renderIncidentDetail(x),'تقرير حادث أمني');}
+function exportIncidentWord(id){const x=data.incidents.find(c=>c.id===id);if(!x)return;exportWord(renderIncidentDetail(x),'تقرير حادث أمني');}
+
+/* ============ Custody ============ */
+function onCustGuardChange(){
+  const gId=document.getElementById('custGuard').value;
+  const g=data.guards.find(x=>x.id==gId);
+  const fac=g?data.facilities.find(f=>f.id==g.defaultFacilityId):null;
+  document.getElementById('custFacility').value=fac?`${fac.name}${fac.managerPhone?' - '+fac.managerPhone:''}`:'';
+}
+function clearCustForm(){
+  ['custSerial','custNotes'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  document.getElementById('custDateOut').value=todayISO();
+  document.getElementById('custFacility').value='';
+  clearCustomValues('cust');
+}
+function saveCustody(){
+  const gId=document.getElementById('custGuard').value,type=document.getElementById('custType').value,dateOut=document.getElementById('custDateOut').value;
+  if(!gId||!type||!dateOut)return toast('⚠️ أكمل الحقول (أضف أنواع العهد في الإعدادات)',true);
+  const g=data.guards.find(x=>x.id==gId);
+  const fac=g?data.facilities.find(f=>f.id==g.defaultFacilityId):null;
+  data.custody.unshift({id:Date.now(),guardId:gId,guardName:g?g.name:'',guardNickname:g?g.nickname||'':'',guardPhone:g?g.phone||'':'',facilityId:fac?fac.id:'',facilityName:fac?fac.name:'',facilityManager:fac?fac.manager||'':'',facilityPhone:fac?fac.managerPhone||'':'',type,serial:document.getElementById('custSerial').value.trim(),dateOut,dateIn:document.getElementById('custDateIn').value,status:document.getElementById('custStatus').value,notes:document.getElementById('custNotes').value.trim(),custom:collectCustomValues('custody','cust'),createdAt:nowStr()});
+  saveDB();log('تسليم عهدة',`${g?.name||''} - ${type}`);clearCustForm();renderCustody();toast('✅ تم');
+}
+function renderCustody(){
+  document.getElementById('custodyCount').textContent=data.custody.length;
+  const tbody=document.getElementById('custodyBody');
+  if(!data.custody.length){tbody.innerHTML='<tr><td colspan="8"><div class="empty-state"><div class="icon">🎒</div><p>لا توجد عهد</p></div></td></tr>';return;}
+  tbody.innerHTML=data.custody.map((x,i)=>{
+    const cls=x.status==='مُرجعة'?'badge-yes':x.status==='مسلّمة'?'badge-warn':'badge-no';
+    return `<tr><td>${i+1}</td><td>${escapeHtml(x.guardName)}${x.guardNickname?' ('+escapeHtml(x.guardNickname)+')':''}</td><td><span class="badge badge-info">${escapeHtml(x.type)}</span></td><td>${escapeHtml(x.serial||'—')}</td><td>${x.dateOut}</td><td>${x.dateIn||'—'}</td><td><span class="badge ${cls}">${x.status}</span></td><td><div class="actions-cell"><button class="btn btn-success btn-sm" onclick="printCustodyPDF(${x.id})" title="طباعة PDF">🖨️</button><button class="btn btn-info btn-sm" onclick="exportCustodyWord(${x.id})" title="تصدير Word">📄</button><button class="btn btn-danger btn-sm" onclick="deleteCustody(${x.id})">🗑</button></div></td></tr>`;
+  }).join('');
+}
+function deleteCustody(id){if(!confirm('حذف العهدة؟'))return;data.custody=data.custody.filter(x=>x.id!==id);saveDB();log('حذف عهدة','');renderCustody();toast('🗑');}
+function renderCustodyDetail(x){
+  let customRows='';
+  (data.labels.customFields.custody||[]).forEach(f=>{if(f.label&&x.custom&&x.custom[f.key])customRows+=`<div class="detail-row"><b>${escapeHtml(f.label)}:</b><span>${escapeHtml(x.custom[f.key])}</span></div>`;});
+  return `<div class="print-doc">
+    <div class="report-header-print"><div class="rh-brand">المنشآت</div><div class="rh-title">تقرير عهدة</div><div class="rh-date">${nowStr()}</div></div>
+    <h1>تقرير عهدة</h1>
+    <p class="subtitle">${nowStr()}</p>
+    <div class="info-grid">
+      <div class="item"><b>الاسم:</b><span>${escapeHtml(x.guardName)}</span></div>
+      <div class="item"><b>الكنية:</b><span>${escapeHtml(x.guardNickname||'—')}</span></div>
+      <div class="item"><b>التلفون:</b><span>${escapeHtml(x.guardPhone||'—')}</span></div>
+      <div class="item"><b>المنشأة:</b><span>${escapeHtml(x.facilityName||'—')}</span></div>
+      <div class="item"><b>مسؤول المنشأة:</b><span>${escapeHtml(x.facilityManager||'—')}</span></div>
+      <div class="item"><b>رقم المنشأة:</b><span>${escapeHtml(x.facilityPhone||'—')}</span></div>
+    </div>
+    <h2>🎒 تفاصيل العهدة</h2>
+    <div class="detail-box">
+      <div class="detail-row"><b>نوع العهدة:</b><span>${escapeHtml(x.type)}</span></div>
+      <div class="detail-row"><b>الرقم التسلسلي:</b><span>${escapeHtml(x.serial||'—')}</span></div>
+      <div class="detail-row"><b>تاريخ التسليم:</b><span>${x.dateOut}</span></div>
+      <div class="detail-row"><b>تاريخ الإرجاع:</b><span>${x.dateIn||'—'}</span></div>
+      <div class="detail-row"><b>الحالة:</b><span>${escapeHtml(x.status)}</span></div>
+      <div class="detail-row"><b>ملاحظات:</b><span>${escapeHtml(x.notes||'—')}</span></div>
+      ${customRows}
+    </div>
+    ${buildSignatureHTML()}
+    <div class="report-footer-print">— نهاية التقرير —</div>
+  </div>`;
+}
+function printCustodyPDF(id){const x=data.custody.find(c=>c.id===id);if(!x)return;printPDF(renderCustodyDetail(x),'تقرير عهدة');}
+function exportCustodyWord(id){const x=data.custody.find(c=>c.id===id);if(!x)return;exportWord(renderCustodyDetail(x),'تقرير عهدة');}
+
+/* ============ Movements ============ */
+function clearMovementForm(){
+  ['movReportNum','movSource','movMissionType','movLeader','movLeaderPhone','movVehicleType','movDriver','movResults'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  document.getElementById('movDate').value=todayISO();
+  document.getElementById('movTime').value=new Date().toTimeString().slice(0,5);
+  document.getElementById('movReportType').value='داخلي';
+  movementParticipants=[];
+  renderParticipantsChips();
+  document.getElementById('movParticipantSearch').value='';
+  document.getElementById('movLeaderList').classList.remove('show');
+  document.getElementById('movParticipantList').classList.remove('show');
+}
+function renderParticipantsChips(){
+  const el=document.getElementById('movParticipantsChips');
+  if(!movementParticipants.length){el.innerHTML='<p style="color:var(--muted);font-size:11px;text-align:center;margin:auto">لم يتم إضافة مشاركين بعد</p>';return;}
+  el.innerHTML=movementParticipants.map(p=>`<div class="chip">${escapeHtml(p.name)}${p.nickname?' ('+escapeHtml(p.nickname)+')':''}<span class="chip-x" onclick="removeParticipant(${p.id})">×</span></div>`).join('');
+}
+function addParticipant(id){
+  if(movementParticipants.find(p=>String(p.id)===String(id)))return toast('⚠️ مضاف مسبقاً',true);
+  const g=data.guards.find(x=>String(x.id)===String(id));if(!g)return;
+  const fac=data.facilities.find(f=>f.id==g.defaultFacilityId);
+  movementParticipants.push({id:g.id,name:g.name,nickname:g.nickname||'',phone:g.phone||'',facility:fac?fac.name:''});
+  renderParticipantsChips();
+  document.getElementById('movParticipantSearch').value='';
+  document.getElementById('movParticipantList').classList.remove('show');
+}
+function removeParticipant(id){movementParticipants=movementParticipants.filter(p=>String(p.id)!==String(id));renderParticipantsChips();}
+function saveMovement(){
+  const date=document.getElementById('movDate').value;
+  const reportNum=document.getElementById('movReportNum').value.trim();
+  const source=document.getElementById('movSource').value.trim();
+  const missionType=document.getElementById('movMissionType').value.trim();
+  const leader=document.getElementById('movLeader').value.trim();
+  const vehicleType=document.getElementById('movVehicleType').value.trim();
+  const results=document.getElementById('movResults').value.trim();
+  if(!date||!reportNum||!source||!missionType||!leader||!vehicleType||!results)return toast('⚠️ أكمل الحقول الإلزامية',true);
+  if(!movementParticipants.length)return toast('⚠️ أضف مشاركين',true);
+  data.movements.unshift({id:Date.now(),date,time:document.getElementById('movTime').value,reportType:document.getElementById('movReportType').value,reportNum,source,missionType,leader,leaderPhone:document.getElementById('movLeaderPhone').value.trim(),vehicleType,driver:document.getElementById('movDriver').value.trim(),participants:movementParticipants.slice(),results,createdAt:nowStr()});
+  saveDB();log('تسجيل تحرك',`${reportNum} - ${missionType}`);clearMovementForm();renderMovements();toast('✅ تم حفظ التحرك');
+}
+function renderMovements(){
+  document.getElementById('movementsCount').textContent=data.movements.length;
+  const tbody=document.getElementById('movementsBody');
+  if(!data.movements.length){tbody.innerHTML='<tr><td colspan="9"><div class="empty-state"><div class="icon">🚁</div><p>لا توجد تحركات</p></div></td></tr>';return;}
+  tbody.innerHTML=data.movements.map((x,i)=>`<tr>
+    <td>${i+1}</td><td>${x.date} ${x.time||''}</td>
+    <td><span class="badge ${x.reportType==='داخلي'?'badge-info':'badge-purple'}">${escapeHtml(x.reportType||'—')}</span></td>
+    <td><b>${escapeHtml(x.reportNum)}</b></td><td>${escapeHtml(x.missionType)}</td>
+    <td>${escapeHtml(x.leader)}</td><td>${escapeHtml(x.vehicleType)}</td>
+    <td>${x.participants.length} مشارك</td>
+    <td><div class="actions-cell"><button class="btn btn-success btn-sm" onclick="printMovementPDF(${x.id})" title="طباعة PDF">🖨️</button><button class="btn btn-info btn-sm" onclick="exportMovementWord(${x.id})" title="تصدير Word">📄</button><button class="btn btn-danger btn-sm" onclick="deleteMovement(${x.id})">🗑</button></div></td>
+  </tr>`).join('');
+}
+function deleteMovement(id){if(!confirm('حذف التحرك؟'))return;data.movements=data.movements.filter(x=>x.id!==id);saveDB();log('حذف تحرك','');renderMovements();toast('🗑');}
+function printMovementPDF(id){const x=data.movements.find(m=>m.id===id);if(!x)return;printPDF(renderMovementDetail(x),'تقرير تحرك أمني');}
+function exportMovementWord(id){const x=data.movements.find(m=>m.id===id);if(!x)return;exportWord(renderMovementDetail(x),'تقرير تحرك أمني');}
+function renderMovementDetail(x){
+  const parts=x.participants.map((p,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.nickname||'—')}</td><td>${escapeHtml(p.phone||'—')}</td><td>${escapeHtml(p.facility||'—')}</td></tr>`).join('');
+  return `<div class="print-doc">
+    <div class="report-header-print"><div class="rh-brand">المنشآت</div><div class="rh-title">تقرير تحرك أمني</div><div class="rh-date">${nowStr()}</div></div>
+    <h1>تقرير تحرك أمني</h1>
+    <p class="subtitle">${nowStr()}</p>
+    <div class="info-grid">
+      <div class="item"><b>التاريخ:</b><span>${x.date}</span></div>
+      <div class="item"><b>الوقت:</b><span>${x.time||'—'}</span></div>
+      <div class="item"><b>نوع البلاغ:</b><span>${escapeHtml(x.reportType||'—')}</span></div>
+      <div class="item"><b>رقم البلاغ:</b><span>${escapeHtml(x.reportNum)}</span></div>
+      <div class="item"><b>جهة البلاغ:</b><span>${escapeHtml(x.source)}</span></div>
+      <div class="item"><b>نوع المهمة:</b><span>${escapeHtml(x.missionType)}</span></div>
+      <div class="item"><b>قائد المهمة:</b><span>${escapeHtml(x.leader)}</span></div>
+      <div class="item"><b>رقم القائد:</b><span>${escapeHtml(x.leaderPhone||'—')}</span></div>
+      <div class="item"><b>نوع الوسيلة:</b><span>${escapeHtml(x.vehicleType)}</span></div>
+      <div class="item"><b>سائق الوسيلة:</b><span>${escapeHtml(x.driver||'—')}</span></div>
+    </div>
+    <h2>👥 الأفراد المشاركون (${x.participants.length})</h2>
+    ${parts?`<table><thead><tr><th>#</th><th>الاسم</th><th>الكنية</th><th>الهاتف</th><th>المنشأة</th></tr></thead><tbody>${parts}</tbody></table>`:'<p style="text-align:center;padding:12px">لا يوجد مشاركون</p>'}
+    <h2>📝 النتائج والأحداث المهمة</h2>
+    <div class="detail-box"><div style="white-space:pre-wrap;line-height:1.9">${escapeHtml(x.results)}</div></div>
+    ${buildSignatureHTML()}
+    <div class="report-footer-print">— نهاية التقرير —</div>
+  </div>`;
+}
+
+/* ============ Dashboard ============ */
+function renderDashboard(){
+  document.getElementById('stTotalGuards').textContent=data.guards.length;
+  document.getElementById('stTotalFacilities').textContent=data.facilities.length;
+  const att=getMonthAtt();
+  const today=att[todayISO()]||{guards:{},otherWorks:[]};
+  let todayPresent=0;Object.values(today.guards||{}).forEach(r=>{if(r.present)todayPresent++;});
+  document.getElementById('stTodayPresent').textContent=todayPresent;
+  let totalFeed=0,totalMuj=0;
+  Object.values(att).forEach(day=>{Object.values(day.guards||{}).forEach(r=>{totalFeed+=(r.feeding||0);totalMuj+=(r.mujahaza||0);});});
+  document.getElementById('stMonthFeeding').textContent=formatMoney(totalFeed);
+  document.getElementById('stMonthMujahaza').textContent=formatMoney(totalMuj);
+  const days=[],counts=[];
+  for(let i=6;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const iso=dt.toISOString().slice(0,10);days.push(dt.toLocaleDateString('ar-EG',{weekday:'short'}));const dayAtt=att[iso]||{};let c=0;Object.values(dayAtt.guards||{}).forEach(r=>{if(r.present)c++;});counts.push(c);}
+  const ctx=document.getElementById('chart7days').getContext('2d');
+  if(chart1)chart1.destroy();
+  const muted=getComputedStyle(document.body).getPropertyValue('--muted');
+  chart1=new Chart(ctx,{type:'line',data:{labels:days,datasets:[{label:'الحضور',data:counts,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.2)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:'#3b82f6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:muted},grid:{color:'rgba(148,163,184,0.1)'}},y:{ticks:{color:muted},grid:{color:'rgba(148,163,184,0.1)'},beginAtZero:true}}}});
+  const el=document.getElementById('facilitySpend');
+  if(!data.facilities.length)el.innerHTML='<div class="empty-state"><div class="icon">🏢</div><p>لا توجد منشآت</p></div>';
+  else{
+    const maxSpend=Math.max(...data.facilities.map(f=>getFacilitySpend(f.id)),1);
+    el.innerHTML=data.facilities.map(f=>{
+      const spent=getFacilitySpend(f.id);
+      const pct=(spent/maxSpend)*100;
+      return `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><b>${escapeHtml(f.name)}</b><span style="color:var(--warning);font-weight:800">${formatMoney(spent)}</span></div><div style="background:rgba(255,255,255,0.1);height:8px;border-radius:10px;overflow:hidden"><div style="height:100%;background:linear-gradient(to left,#3b82f6,#10b981);width:${pct}%"></div></div></div>`;
+    }).join('');
+  }
+  const alerts=document.getElementById('alertsContainer');
+  let html='';
+  const openInc=data.incidents.filter(x=>x.status==='مفتوح');
+  if(openInc.length)html+=`<div class="alert-box warning"><div style="font-size:22px">⚠️</div><div><h3>حوادث مفتوحة</h3><p>${openInc.length} حادث بحاجة للمعالجة</p></div></div>`;
+  alerts.innerHTML=html;
+}
+
+/* ============ Reports ============ */
+function selectReport(el){document.querySelectorAll('.report-option').forEach(x=>x.classList.remove('active'));el.classList.add('active');currentReportType=el.dataset.report;updateReportForm();}
+function updateReportForm(){
+  document.getElementById('repDateField').classList.toggle('hidden-field',currentReportType!=='daily');
+  document.getElementById('repGuardField').classList.toggle('hidden-field',currentReportType!=='individual');
+  document.getElementById('repFacilityField').classList.toggle('hidden-field',currentReportType!=='facility');
+  document.getElementById('repMovementTypeField').classList.toggle('hidden-field',currentReportType!=='movements');
+  const mt=document.getElementById('repMovementType').value;
+  document.getElementById('repMovementSingleField').classList.toggle('hidden-field',currentReportType!=='movements'||mt!=='single');
+  if(!document.getElementById('repDate').value)document.getElementById('repDate').value=todayISO();
+  fillSelects();
+}
+document.addEventListener('change',e=>{if(e.target.id==='repMovementType')updateReportForm();});
+function buildSignatureHTML(){
+  return `<div class="signature-area"><div class="signature-block"><p>الاسم: <span class="sig-line"></span></p><p>الصفة: <span class="sig-line"></span></p><p>التوقيع: <span class="sig-line"></span></p></div></div>`;
+}
+
+/* ============ PRINT PDF (الحل الجذري للجوال) ============ */
+function printPDF(html,title){
+  // فتح نافذة جديدة نظيفة تماماً للطباعة
+  const win=window.open('','_blank');
+  if(!win){return toast('⚠️ يرجى السماح بالنوافذ المنبثقة للطباعة',true);}
+  
+  // بناء مستند HTML مستقل تماماً
+  const doc=win.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <title>${escapeHtml(title||'تقرير')}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+      /* CSS مخصص للطباعة فقط - لا خلفيات داكنة */
+      *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+      body{background:#fff !important;color:#000 !important;padding:20px;direction:rtl;text-align:right}
+      @page{size:A4 portrait;margin:15mm 10mm 15mm 10mm}
+      
+      /* تحسينات الطباعة */
+      .print-doc h1,.print-doc h2,.print-doc h3{page-break-after:avoid;break-after:avoid}
+      .print-doc .detail-box,.print-doc .summary-box,.print-doc .grand-total,.print-doc .info-grid,.print-doc .signature-area{page-break-inside:avoid;break-inside:avoid}
+      .print-doc table tr{page-break-inside:avoid;break-inside:avoid}
+      .print-doc table thead{display:table-header-group}
+      .print-doc table tfoot{display:table-footer-group}
+      .print-doc .signature-area{page-break-before:avoid;break-before:avoid}
+      .print-doc *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+      
+      /* تنسيق المستند */
+      .print-doc{max-width:1000px;margin:0 auto;border:2px solid #000;padding:20px;border-radius:6px}
+      .print-doc h1{text-align:center;font-size:20px;margin-bottom:6px;font-weight:900;border-bottom:3px double #000;padding-bottom:10px}
+      .print-doc .subtitle{text-align:center;font-size:11px;color:#555;margin-bottom:14px}
+      .print-doc .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;padding:12px;background:#f9f9f9;border:1px solid #ccc;border-radius:6px;font-size:12px}
+      .print-doc .info-grid .item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted #ddd;gap:10px}
+      .print-doc .info-grid .item b{color:#333;font-weight:700}
+      .print-doc .info-grid .item span{color:#111;text-align:left}
+      .print-doc h2{font-size:14px;margin:16px 0 8px;background:#e5e5e5;padding:8px 12px;border-radius:4px;border-right:4px solid #333;font-weight:800;color:#000}
+      .print-doc h3{font-size:12px;margin:10px 0 6px;color:#333;border-bottom:1px solid #999;padding-bottom:4px;font-weight:700}
+      .print-doc table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
+      .print-doc table th,.print-doc table td{border:1px solid #333;padding:6px 5px;text-align:center;color:#000}
+      .print-doc table th{background:#dcdcdc;font-weight:800;font-size:11px}
+      .print-doc table tbody tr:nth-child(even){background:#f7f7f7}
+      .print-doc .detail-box{border:1px solid #666;border-radius:6px;padding:12px;margin:10px 0;background:#fafafa}
+      .print-doc .detail-box .detail-title{font-weight:900;font-size:13px;color:#111;background:#e0e0e0;padding:6px 10px;border-radius:4px;margin:-12px -12px 10px -12px;border-bottom:1px solid #999}
+      .print-doc .detail-row{display:flex;padding:5px 0;font-size:11px;border-bottom:1px dotted #ccc;gap:10px}
+      .print-doc .detail-row:last-child{border-bottom:none}
+      .print-doc .detail-row b{min-width:120px;color:#333;font-weight:700}
+      .print-doc .detail-row span{flex:1;color:#111}
+      .print-doc .summary-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0;padding:10px;background:#f0f0f0;border-radius:6px}
+      .print-doc .summary-box>div{text-align:center;padding:8px;background:#fff;border:1px solid #ddd;border-radius:4px}
+      .print-doc .summary-box b{display:block;font-size:10px;color:#666;margin-bottom:4px;font-weight:700}
+      .print-doc .summary-box span{font-weight:900;font-size:14px;color:#000}
+      .print-doc .grand-total{margin:16px 0;padding:12px;background:#e8e8e8;border:2px double #333;border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+      .print-doc .grand-total>div{text-align:center}
+      .print-doc .grand-total b{display:block;font-size:10px;color:#555;margin-bottom:4px;font-weight:700}
+      .print-doc .grand-total span{font-weight:900;font-size:15px;color:#000}
+      .print-doc .grand-total .final{grid-column:1/-1;border-top:2px solid #333;padding-top:8px;margin-top:5px}
+      .print-doc .grand-total .final span{font-size:18px;color:#000}
+      .print-doc .signature-area{margin-top:35px;padding-top:14px;border-top:1px solid #999}
+      .print-doc .signature-block{max-width:400px;margin:0 auto}
+      .print-doc .signature-block p{font-size:12px;margin:12px 0;color:#000;display:flex;align-items:center;gap:10px}
+      .print-doc .sig-line{flex:1;border-bottom:1px solid #000;height:24px}
+      .report-header-print{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;font-size:10pt;font-weight:700}
+      .report-header-print .rh-brand{font-size:14pt;font-weight:900}
+      .report-header-print .rh-title{color:#444}
+      .report-header-print .rh-date{color:#666;font-size:9pt}
+      .report-footer-print{display:block;margin-top:20px;padding-top:8px;border-top:1px solid #999;text-align:center;font-size:9pt;color:#555}
+      
+      @media print{
+        body{padding:0}
+        .print-doc{border:none;padding:0}
+        .no-print{display:none !important}
+      }
+    </style>
+    </head><body>
+      ${html}
+      <div class="no-print" style="text-align:center;margin-top:20px;padding:15px;background:#f0f0f0;border-radius:8px;">
+        <button onclick="window.print()" style="padding:12px 30px;font-size:16px;font-weight:bold;background:#10b981;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:Cairo,sans-serif">🖨️ اضغط هنا للطباعة / حفظ PDF</button>
+        <button onclick="window.close()" style="padding:12px 30px;font-size:16px;margin-right:10px;background:#ef4444;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:Cairo,sans-serif">✕ إغلاق</button>
+        <p style="margin-top:10px;font-size:12px;color:#666">إذا لم تفتح نافذة الطباعة تلقائياً، اضغط زر الطباعة أعلاه</p>
+      </div>
+    </body></html>`);
+  doc.close();
+  
+  // محاولة الطباعة تلقائياً بعد تحميل الخطوط
+  setTimeout(()=>{
+    try{ win.focus(); win.print(); }catch(e){ console.log('انتظر ضغط الزر اليدوي'); }
+  },800);
+}
+
+/* ============ EXPORT WORD ============ */
+function exportWord(html,title){
+  const wordHtml=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head>
+    <meta charset='utf-8'>
+    <title>${escapeHtml(title||'تقرير')}</title>
+    <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+    <style>
+      @page { size: A4; margin: 2cm 1.5cm; }
+      body { font-family: 'Cairo', Arial, sans-serif; font-size: 11pt; direction: rtl; text-align: right; color: #000; line-height: 1.5; }
+      h1 { text-align: center; font-size: 18pt; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 15px; }
+      h2 { font-size: 14pt; background: #e5e5e5; padding: 8px 12px; border-right: 4px solid #333; margin-top: 20px; margin-bottom: 10px; color: #000; }
+      p.subtitle { text-align: center; color: #555; font-size: 10pt; margin-bottom: 20px; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+      table th, table td { border: 1px solid #333; padding: 6px; text-align: center; vertical-align: middle; }
+      table th { background: #dcdcdc; font-weight: bold; }
+      table tbody tr:nth-child(even) { background: #f7f7f7; }
+      .info-grid { border: 1px solid #999; padding: 10px; background: #f9f9f9; margin-bottom: 15px; width: 100%; }
+      .info-grid .item { padding: 5px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+      .info-grid .item b { width: 40%; color: #333; }
+      .info-grid .item span { width: 60%; text-align: left; }
+      .detail-box { border: 1px solid #666; padding: 15px; margin: 10px 0; background: #fafafa; }
+      .detail-box .detail-title { background: #e0e0e0; padding: 8px; font-weight: bold; margin: -15px -15px 10px -15px; border-bottom: 1px solid #999; }
+      .detail-row { padding: 5px 0; border-bottom: 1px dotted #ccc; display: flex; }
+      .detail-row:last-child { border-bottom: none; }
+      .detail-row b { width: 30%; color: #333; }
+      .detail-row span { width: 70%; }
+      .summary-box { background: #f0f0f0; padding: 10px; border: 1px solid #ccc; margin: 15px 0; display: flex; justify-content: space-around; }
+      .summary-box div { text-align: center; padding: 5px; }
+      .summary-box b { display: block; font-size: 10pt; color: #555; margin-bottom: 5px; }
+      .summary-box span { font-weight: bold; font-size: 12pt; }
+      .grand-total { background: #e8e8e8; padding: 15px; border: 2px double #333; margin: 20px 0; }
+      .grand-total div { text-align: center; margin-bottom: 10px; }
+      .grand-total div.final { border-top: 1px solid #333; padding-top: 10px; font-size: 14pt; }
+      .signature-area { margin-top: 50px; border-top: 1px solid #000; padding-top: 20px; width: 100%; }
+      .signature-block { width: 50%; margin: 0 auto; }
+      .signature-block p { margin: 20px 0; display: flex; align-items: center; }
+      .sig-line { flex-grow: 1; border-bottom: 1px solid #000; margin-right: 10px; height: 20px; }
+      .report-header-print { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
+      .report-footer-print { text-align: center; margin-top: 30px; border-top: 1px solid #ccc; padding-top: 10px; font-size: 9pt; color: #666; }
+    </style>
+  </head>
+  <body>${html}</body></html>`;
+  
+  const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (title || 'تقرير') + '_' + todayISO() + '.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  toast('📄 تم تصدير ملف Word (افتحه في التطبيق)');
+}
+
+/* ============ Reports Generation ============ */
+function generateReportHTML(type,monthKey,title,objective,extra){
+  const monthLabel=getMonthLabel(monthKey);
+  const att=(data.monthlyData[monthKey]?.attendance)||{};
+  const now=nowStr();
+  const header=`<div class="report-header-print"><div class="rh-brand">المنشآت</div><div class="rh-title">${escapeHtml(title||'تقرير')}</div><div class="rh-date">${now}</div></div><h1>المنشآت</h1><p class="subtitle">${escapeHtml(monthLabel)}</p>`;
+  const info=`<div class="info-grid"><div class="item"><b>العنوان:</b><span>${escapeHtml(title||'—')}</span></div><div class="item"><b>الهدف:</b><span>${escapeHtml(objective||'—')}</span></div><div class="item"><b>تاريخ الإصدار:</b><span>${now}</span></div></div>`;
+  if(type==='facility'){
+    const facId=extra.facId;const fac=data.facilities.find(f=>f.id==facId);if(!fac)return'<p>اختر منشأة</p>';
+    let totalFeed=0,totalMuj=0,days=0;const guardRows={};
+    data.guards.filter(g=>String(g.defaultFacilityId)===String(facId)).forEach(g=>{
+      Object.values(att).forEach(day=>{const rec=(day.guards||{})[String(g.id)];if(!rec)return;if(!guardRows[g.id])guardRows[g.id]={name:getGuardDisplayName(g),days:0,feed:0,muj:0};if(rec.present){guardRows[g.id].days++;days++;}guardRows[g.id].feed+=(rec.feeding||0);guardRows[g.id].muj+=(rec.mujahaza||0);totalFeed+=(rec.feeding||0);totalMuj+=(rec.mujahaza||0);});
+    });
+    const rows=Object.values(guardRows).map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.name)}</td><td>${r.days}</td><td>${formatMoney(r.feed)}</td><td>${formatMoney(r.muj)}</td><td>${formatMoney(r.feed+r.muj)}</td></tr>`).join('');
+    const facInc=data.incidents.filter(x=>String(x.facilityId)===String(facId)&&x.date.slice(0,7)===monthKey);
+    const incBoxes=facInc.map((x,i)=>`<div class="detail-box"><div class="detail-title">حادث #${i+1} - ${escapeHtml(x.type)}</div><div class="detail-row"><b>التاريخ:</b><span>${x.date}</span></div><div class="detail-row"><b>الحالة:</b><span>${x.status}</span></div><div class="detail-row"><b>الوصف:</b><span>${escapeHtml(x.description)}</span></div>${x.action?`<div class="detail-row"><b>الإجراء:</b><span>${escapeHtml(x.action)}</span></div>`:''}</div>`).join('');
+    const facGuards=data.guards.filter(g=>String(g.defaultFacilityId)===String(facId));
+    const guardDetail=facGuards.map((g,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(g.name)}</td><td>${escapeHtml(g.nickname||'—')}</td><td>${escapeHtml(g.phone||'—')}</td><td>${escapeHtml(g.notes||'—')}</td></tr>`).join('');
+    const facGuardIds=facGuards.map(g=>g.id);
+    const facCust=data.custody.filter(x=>facGuardIds.includes(x.guardId));
+    const custRows=facCust.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.guardName)}</td><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.serial||'—')}</td><td>${x.dateOut}</td><td>${x.status}</td></tr>`).join('');
+    let customFac='';
+    (data.labels.customFields.facilities||[]).forEach(f=>{if(f.label&&fac.custom&&fac.custom[f.key])customFac+=`<div class="detail-row"><b>${escapeHtml(f.label)}:</b><span>${escapeHtml(fac.custom[f.key])}</span></div>`;});
+    return `<div class="print-doc">${header}${info}<h2>🏢 بيانات المنشأة: ${escapeHtml(fac.name)}</h2><div class="detail-box"><div class="detail-row"><b>اسم المنشأة:</b><span>${escapeHtml(fac.name)}</span></div><div class="detail-row"><b>مسؤول المنشأة:</b><span>${escapeHtml(fac.manager||'—')}</span></div><div class="detail-row"><b>رقم المسؤول:</b><span>${escapeHtml(fac.managerPhone||'—')}</span></div>${customFac}<div class="detail-row"><b>ملاحظات:</b><span>${escapeHtml(fac.notes||'—')}</span></div></div><div class="summary-box"><div><b>أيام الحضور</b><span>${days}</span></div><div><b>تغذية الشهر</b><span>${formatMoney(totalFeed)}</span></div><div><b>مواجهة الشهر</b><span>${formatMoney(totalMuj)}</span></div><div><b>إجمالي المصروف</b><span>${formatMoney(totalFeed+totalMuj)}</span></div></div><h2>👥 الأفراد المرتبطون بالمنشأة (${facGuards.length})</h2>${guardDetail?`<table><thead><tr><th>#</th><th>الاسم</th><th>الكنية</th><th>التلفون</th><th>ملاحظات</th></tr></thead><tbody>${guardDetail}</tbody></table>`:'<p style="text-align:center;padding:10px">لا يوجد</p>'}<h2>📊 ملخص الدوام</h2>${rows?`<table><thead><tr><th>#</th><th>الفرد</th><th>أيام الحضور</th><th>التغذية</th><th>المواجهة</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>`:'<p style="text-align:center;padding:10px">لا توجد بيانات</p>'}<h2>🎒 العهد (${facCust.length})</h2>${custRows?`<table><thead><tr><th>#</th><th>الفرد</th><th>النوع</th><th>الرقم</th><th>التسليم</th><th>الحالة</th></tr></thead><tbody>${custRows}</tbody></table>`:'<p style="text-align:center;padding:10px">لا توجد عهد</p>'}<h2>🚨 الحوادث (${facInc.length})</h2>${incBoxes||'<p style="text-align:center;padding:10px">لا توجد حوادث</p>'}${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='monthly'){
+    let rows='';let grandFeed=0,grandMuj=0,grandDays=0;
+    data.facilities.forEach((f,i)=>{
+      let days=0,feed=0,muj=0;
+      data.guards.filter(g=>String(g.defaultFacilityId)===String(f.id)).forEach(g=>{
+        Object.values(att).forEach(day=>{const rec=(day.guards||{})[String(g.id)];if(!rec)return;if(rec.present)days++;feed+=(rec.feeding||0);muj+=(rec.mujahaza||0);});
+      });
+      grandFeed+=feed;grandMuj+=muj;grandDays+=days;
+      rows+=`<tr><td>${i+1}</td><td>${escapeHtml(f.name)}</td><td>${escapeHtml(f.manager||'—')}</td><td>${days}</td><td>${formatMoney(feed)}</td><td>${formatMoney(muj)}</td><td>${formatMoney(feed+muj)}</td></tr>`;
+    });
+    return `<div class="print-doc">${header}${info}<h2>📊 تقرير الدوام الشهري - جميع المنشآت</h2><table><thead><tr><th>#</th><th>المنشأة</th><th>المسؤول</th><th>أيام الحضور</th><th>تغذية</th><th>مواجهة</th><th>الإجمالي</th></tr></thead><tbody>${rows}<tr style="background:#dcdcdc;font-weight:900"><td colspan="3">الإجمالي</td><td>${grandDays}</td><td>${formatMoney(grandFeed)}</td><td>${formatMoney(grandMuj)}</td><td>${formatMoney(grandFeed+grandMuj)}</td></tr></tbody></table>${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='daily'){
+    const date=extra.date;const day=att[date]||{guards:{},otherWorks:[]};
+    let html='';let grandFeed=0,grandMuj=0,grandOther=0;
+    data.facilities.forEach(fac=>{
+      const facGuards=data.guards.filter(g=>String(g.defaultFacilityId)===String(fac.id));if(!facGuards.length)return;
+      let facFeed=0,facMuj=0;let rows='';let idx=1;
+      facGuards.forEach(g=>{const rec=(day.guards||{})[String(g.id)];if(!rec)return;facFeed+=(rec.feeding||0);facMuj+=(rec.mujahaza||0);rows+=`<tr><td>${idx++}</td><td>${escapeHtml(g.name)}</td><td>${rec.present?'حاضر':'غائب'}</td><td>${formatMoney(rec.feeding||0)}</td><td>${formatMoney(rec.mujahaza||0)}</td><td>${formatMoney((rec.feeding||0)+(rec.mujahaza||0))}</td></tr>`;});
+      if(rows){html+=`<h2>🏢 ${escapeHtml(fac.name)} ${fac.manager?'('+escapeHtml(fac.manager)+')':''}</h2><table><thead><tr><th>#</th><th>الفرد</th><th>الحضور</th><th>تغذية</th><th>مواجهة</th><th>الإجمالي</th></tr></thead><tbody>${rows}<tr style="background:#e8e8e8;font-weight:900"><td colspan="3">إجمالي المنشأة</td><td>${formatMoney(facFeed)}</td><td>${formatMoney(facMuj)}</td><td>${formatMoney(facFeed+facMuj)}</td></tr></tbody></table>`;grandFeed+=facFeed;grandMuj+=facMuj;}
+    });
+    const otherWorks=day.otherWorks||[];
+    if(otherWorks.length){let otherRows='';let idx=1;let otherTotal=0;otherWorks.forEach(w=>{otherTotal+=(w.amount||0);otherRows+=`<tr><td>${idx++}</td><td>${escapeHtml(w.title||'—')}</td><td>${formatMoney(w.amount||0)}</td><td>${escapeHtml(w.notes||'—')}</td></tr>`;});html+=`<h2>📌 أعمال أخرى</h2><table><thead><tr><th>#</th><th>العمل/الجهة</th><th>المبلغ</th><th>ملاحظات</th></tr></thead><tbody>${otherRows}<tr style="background:#e8e8e8;font-weight:900"><td colspan="2">إجمالي أعمال أخرى</td><td>${formatMoney(otherTotal)}</td><td>—</td></tr></tbody></table>`;grandOther=otherTotal;}
+    return `<div class="print-doc">${header}${info}<h2>📆 تقرير دوام يوم ${date}</h2>${html}<div class="grand-total"><div><b>تغذية</b><span>${formatMoney(grandFeed)}</span></div><div><b>مواجهة</b><span>${formatMoney(grandMuj)}</span></div><div><b>أعمال أخرى</b><span>${formatMoney(grandOther)}</span></div><div class="final"><b>الإجمالي الكلي</b><span>${formatMoney(grandFeed+grandMuj+grandOther)} ر.ي</span></div></div>${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='individual'){
+    const gId=extra.guardId;const g=data.guards.find(x=>x.id==gId);if(!g)return'<p>الفرد غير موجود</p>';
+    const fac=data.facilities.find(f=>f.id==g.defaultFacilityId);
+    let totalFeed=0,totalMuj=0,days=0,rows='',i=1;
+    Object.entries(att).sort().forEach(([date,day])=>{const rec=(day.guards||{})[String(gId)];if(!rec)return;if(rec.present)days++;totalFeed+=(rec.feeding||0);totalMuj+=(rec.mujahaza||0);rows+=`<tr><td>${i++}</td><td>${date}</td><td>${rec.present?'حاضر':'غائب'}</td><td>${formatMoney(rec.feeding||0)}</td><td>${formatMoney(rec.mujahaza||0)}</td></tr>`;});
+    return `<div class="print-doc">${header}${info}<h2>👤 تقرير فردي - ${escapeHtml(getGuardDisplayName(g))}</h2><div class="info-grid"><div class="item"><b>الاسم:</b><span>${escapeHtml(g.name)}</span></div><div class="item"><b>الكنية:</b><span>${escapeHtml(g.nickname||'—')}</span></div><div class="item"><b>التلفون:</b><span>${escapeHtml(g.phone||'—')}</span></div><div class="item"><b>المنشأة:</b><span>${fac?escapeHtml(fac.name):'—'}</span></div></div><div class="summary-box"><div><b>أيام الحضور</b><span>${days}</span></div><div><b>تغذية</b><span>${formatMoney(totalFeed)}</span></div><div><b>مواجهة</b><span>${formatMoney(totalMuj)}</span></div><div><b>الإجمالي</b><span>${formatMoney(totalFeed+totalMuj)}</span></div></div>${rows?`<table><thead><tr><th>#</th><th>التاريخ</th><th>الحضور</th><th>تغذية</th><th>مواجهة</th></tr></thead><tbody>${rows}</tbody></table>`:'<p style="text-align:center;padding:12px">لا توجد بيانات</p>'}${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='incidents'){
+    const list=data.incidents.filter(x=>x.date.slice(0,7)===monthKey);
+    const boxes=list.map((x,i)=>`<div class="detail-box"><div class="detail-title">حادث #${i+1} - ${escapeHtml(x.type)}</div><div class="detail-row"><b>التاريخ:</b><span>${x.date}</span></div><div class="detail-row"><b>المنشأة:</b><span>${escapeHtml(x.facilityName)}</span></div><div class="detail-row"><b>المسؤول:</b><span>${escapeHtml(x.facilityManager||'—')}</span></div><div class="detail-row"><b>الحالة:</b><span>${x.status}</span></div><div class="detail-row"><b>الوصف:</b><span>${escapeHtml(x.description)}</span></div>${x.action?`<div class="detail-row"><b>الإجراء:</b><span>${escapeHtml(x.action)}</span></div>`:''}</div>`).join('');
+    return `<div class="print-doc">${header}${info}<h2>🚨 تقرير الحوادث (${list.length})</h2>${boxes||'<p style="text-align:center;padding:12px">لا توجد حوادث</p>'}${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='custody'){
+    const rows=data.custody.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.guardName)}</td><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.serial||'—')}</td><td>${x.dateOut}</td><td>${x.dateIn||'—'}</td><td>${x.status}</td></tr>`).join('');
+    return `<div class="print-doc">${header}${info}<h2>🎒 تقرير العهد (${data.custody.length})</h2>${rows?`<table><thead><tr><th>#</th><th>الفرد</th><th>النوع</th><th>الرقم</th><th>التسليم</th><th>الإرجاع</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`:'<p style="text-align:center;padding:12px">لا توجد عهد</p>'}${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  if(type==='movements'){
+    const list=data.movements.filter(x=>x.date.slice(0,7)===monthKey);
+    const isSingle=extra.movementType==='single';
+    if(isSingle){const mv=data.movements.find(m=>String(m.id)===String(extra.movementId));if(!mv)return'<p>اختر تحركاً</p>';return renderMovementDetail(mv);}
+    const rows=list.map((x,i)=>`<tr><td>${i+1}</td><td>${x.date}</td><td>${escapeHtml(x.reportType||'—')}</td><td>${escapeHtml(x.reportNum)}</td><td>${escapeHtml(x.missionType)}</td><td>${escapeHtml(x.leader)}</td><td>${escapeHtml(x.vehicleType)}</td><td>${x.participants.length}</td></tr>`).join('');
+    return `<div class="print-doc">${header}${info}<h2>🚁 تقرير التحركات (${list.length})</h2>${rows?`<table><thead><tr><th>#</th><th>التاريخ</th><th>نوع البلاغ</th><th>رقم البلاغ</th><th>نوع المهمة</th><th>القائد</th><th>الوسيلة</th><th>المشاركون</th></tr></thead><tbody>${rows}</tbody></table>`:'<p style="text-align:center;padding:12px">لا توجد تحركات</p>'}${buildSignatureHTML()}<div class="report-footer-print">— نهاية التقرير —</div></div>`;
+  }
+  return'';
+}
+function getReportExtra(){return{facId:document.getElementById('repFacility').value,guardId:document.getElementById('repGuard').value,date:document.getElementById('repDate').value,movementType:document.getElementById('repMovementType').value,movementId:document.getElementById('repMovementSingle').value};}
+function previewReport(){
+  const m=document.getElementById('repMonth').value;
+  const html=generateReportHTML(currentReportType,m,document.getElementById('repTitle').value.trim(),document.getElementById('repObjective').value.trim(),getReportExtra());
+  document.getElementById('reportPreview').innerHTML=`<div class="report-preview">${html}</div>`;
+}
+function printPDFReport(){
+  const m=document.getElementById('repMonth').value;
+  const title=document.getElementById('repTitle').value.trim()||('تقرير '+currentReportType);
+  const html=generateReportHTML(currentReportType,m,document.getElementById('repTitle').value.trim(),document.getElementById('repObjective').value.trim(),getReportExtra());
+  printPDF(html,title);
+}
+function exportWordReport(){
+  const m=document.getElementById('repMonth').value;
+  const title=document.getElementById('repTitle').value.trim()||('تقرير '+currentReportType);
+  const html=generateReportHTML(currentReportType,m,document.getElementById('repTitle').value.trim(),document.getElementById('repObjective').value.trim(),getReportExtra());
+  exportWord(html,title);
+}
+function downloadReportCSV(){
+  const m=document.getElementById('repMonth').value;const att=(data.monthlyData[m]?.attendance)||{};
+  let head=[],rows=[];
+  if(currentReportType==='monthly'){head=['#','المنشأة','المسؤول','أيام الحضور','تغذية','مواجهة','الإجمالي'];rows=data.facilities.map((f,i)=>{let days=0,feed=0,muj=0;data.guards.filter(g=>String(g.defaultFacilityId)===String(f.id)).forEach(g=>{Object.values(att).forEach(day=>{const rec=(day.guards||{})[String(g.id)];if(!rec)return;if(rec.present)days++;feed+=(rec.feeding||0);muj+=(rec.mujahaza||0);});});return[i+1,f.name,f.manager||'',days,feed,muj,feed+muj];});}
+  else if(currentReportType==='incidents'){head=['#','التاريخ','المنشأة','المسؤول','النوع','الحالة','الوصف'];rows=data.incidents.filter(x=>x.date.slice(0,7)===m).map((x,i)=>[i+1,x.date,x.facilityName,x.facilityManager||'',x.type,x.status,x.description]);}
+  else{return toast('⚠️ استخدم الطباعة لهذا التقرير',true);}
+  const csv='\uFEFF'+[head,...rows].map(r=>r.map(c=>`"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`تقرير_${currentReportType}_${m}.csv`;a.click();toast('⬇ تم');
+}
+
+/* ============ Settings ============ */
+function switchSetSub(sub,el){setSub=sub;document.querySelectorAll('#sec-settings .sub-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.getElementById('setTabs').classList.toggle('hidden-field',sub!=='tabs');document.getElementById('setDropdowns').classList.toggle('hidden-field',sub!=='dropdowns');document.getElementById('setCustom').classList.toggle('hidden-field',sub!=='custom');}
+function renderCustomFieldsEdit(entity){const fields=data.labels.customFields[entity]||[];if(!fields.length)return '<p style="color:var(--muted);font-size:12px;padding:6px">لا توجد حقول — أضف حقلاً جديداً</p>';return fields.map(f=>`<div class="label-edit-row"><input data-cf-entity="${entity}" data-cf-key="${f.key}" value="${escapeHtml(f.label||'')}" placeholder="اسم الحقل"><button class="btn btn-danger btn-sm" onclick="deleteCustomField('${entity}','${f.key}')">🗑</button></div>`).join('');}
+function renderSettings(){
+  const tabKeys=['dashboard','guards','facilities','attendance','incidents','custody','movements','reports','settings','audit'];
+  document.getElementById('setTabs').innerHTML=tabKeys.map(k=>`<div class="label-edit-row"><span style="flex:1;font-size:12px;color:var(--muted);font-weight:600">${escapeHtml(DEFAULT_LABELS.tabs[k])}</span><input data-label-key="tabs.${k}" value="${escapeHtml(data.labels.tabs[k]||DEFAULT_LABELS.tabs[k])}"></div>`).join('');
+  const ddKeys=['incidentTypes','custodyTypes'];const ddTitles={incidentTypes:'أنواع الحوادث',custodyTypes:'أنواع العهد'};
+  document.getElementById('setDropdowns').innerHTML=ddKeys.map(k=>`<div style="margin-bottom:14px"><label>${ddTitles[k]} (كل خيار في سطر)</label><textarea data-dd-key="${k}" rows="4">${escapeHtml((data.labels.dropdowns[k]||[]).join('\n'))}</textarea></div>`).join('')+'<p style="color:var(--muted);font-size:11px">💡 خيار "أخرى" في الحوادث مضاف تلقائياً</p>';
+  const entities=[{key:'guards',title:'الأفراد'},{key:'facilities',title:'المنشآت'},{key:'custody',title:'العهد'}];
+  document.getElementById('setCustom').innerHTML=entities.map(e=>`<div class="cf-block"><div class="cf-block-header"><h3>حقول ${e.title}</h3><button class="btn btn-success btn-sm" onclick="addCustomField('${e.key}')">+ إضافة حقل</button></div><div id="cfList_${e.key}">${renderCustomFieldsEdit(e.key)}</div></div>`).join('');
+}
+function saveLabelsSilent(){
+  document.querySelectorAll('[data-label-key]').forEach(inp=>{const key=inp.dataset.labelKey;const parts=key.split('.');let obj=data.labels;for(let i=0;i<parts.length-1;i++){if(!obj[parts[i]])obj[parts[i]]={};obj=obj[parts[i]];}obj[parts[parts.length-1]]=inp.value.trim()||parts[parts.length-1];});
+  document.querySelectorAll('[data-dd-key]').forEach(ta=>{data.labels.dropdowns[ta.dataset.ddKey]=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);});
+  document.querySelectorAll('[data-cf-entity]').forEach(inp=>{const ent=inp.dataset.cfEntity,key=inp.dataset.cfKey;const field=(data.labels.customFields[ent]||[]).find(f=>f.key===key);if(field)field.label=inp.value.trim();});
+  saveDB();
+}
+function saveLabels(){saveLabelsSilent();refreshAllCustomFields();fillSelects();updateTabLabels();toast('✅ تم');}
+function resetLabels(){if(!confirm('استعادة الافتراضي؟'))return;data.labels=JSON.parse(JSON.stringify(DEFAULT_LABELS));saveDB();renderSettings();refreshAllCustomFields();fillSelects();updateTabLabels();toast('🔄');}
+function addCustomField(entity){saveLabelsSilent();if(!data.labels.customFields[entity])data.labels.customFields[entity]=[];data.labels.customFields[entity].push({key:'cf_'+Date.now(),label:''});saveDB();renderSettings();toast('✅ أُضيف — اكتب اسمه ثم احفظ');}
+function deleteCustomField(entity,key){if(!confirm('حذف الحقل؟'))return;saveLabelsSilent();data.labels.customFields[entity]=(data.labels.customFields[entity]||[]).filter(f=>f.key!==key);saveDB();renderSettings();refreshAllCustomFields();toast('🗑');}
+
+/* ============ Audit ============ */
+function renderAudit(){const el=document.getElementById('auditList');if(!data.auditLog.length){el.innerHTML='<div class="empty-state"><div class="icon">📋</div><p>لا يوجد نشاط</p></div>';return;}el.innerHTML=data.auditLog.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap"><div><span class="badge badge-info">${escapeHtml(a.action)}</span> ${escapeHtml(a.details)}</div><small style="color:var(--muted)">${a.time}</small></div>`).join('');}
+function clearAudit(){if(!confirm('مسح السجل؟'))return;data.auditLog=[];saveDB();renderAudit();}
+
+/* ============ Export/Import ============ */
+function exportJSON(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_'+todayISO()+'.json';a.click();toast('💾');}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.guards||!d.facilities)throw new Error();if(!confirm('استيراد؟'))return;data=d;saveDB();initApp();toast('✅ تم');}catch{toast('❌ ملف غير صالح',true);}};r.readAsText(f);e.target.value='';}
+function clearAllData(){if(!confirm('⚠️ حذف كل البيانات؟'))return;if(!confirm('تأكيد أخير؟'))return;data={labels:JSON.parse(JSON.stringify(DEFAULT_LABELS)),guards:[],facilities:[],monthlyData:{},incidents:[],custody:[],movements:[],auditLog:[]};saveDB();initApp();toast('🗑');}
+
+/* ============ Init ============ */
+function updateTabLabels(){const icons={dashboard:'📊 ',guards:'👮 ',facilities:'🏢 ',attendance:'📅 ',incidents:'🚨 ',custody:'🎒 ',movements:'🚁 ',reports:'📄 ',settings:'⚙️ ',audit:'📋 '};document.querySelectorAll('.tab').forEach(t=>{const k=t.dataset.tab;t.textContent=(icons[k]||'')+(data.labels.tabs[k]||k);});}
+function initApp(){
+  if(localStorage.getItem(STORE+'theme')==='light')document.body.classList.add('light');
+  initMonthSelector();updateTabLabels();fillSelects();refreshAllCustomFields();
+  document.getElementById('attDate').value=todayISO();
+  document.getElementById('incDate').value=todayISO();
+  document.getElementById('custDateOut').value=todayISO();
+  document.getElementById('repDate').value=todayISO();
+  document.getElementById('movDate').value=todayISO();
+  document.getElementById('movTime').value=new Date().toTimeString().slice(0,5);
+  renderParticipantsChips();
+  setupAutocomplete();
+  const tabEl=document.querySelector(`[data-tab="${currentTab}"]`);
+  if(tabEl){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));tabEl.classList.add('active');document.getElementById('sec-'+currentTab)?.classList.add('active');}
+  refreshCurrentTab();
+}
+
+/* ============ Autocomplete ============ */
+function setupAutocomplete(){
+  const leaderInp=document.getElementById('movLeader');
+  const leaderList=document.getElementById('movLeaderList');
+  leaderInp.addEventListener('input',()=>{const q=leaderInp.value.trim().toLowerCase();if(!q){leaderList.classList.remove('show');return;}const matches=data.guards.filter(g=>g.name.toLowerCase().includes(q)||(g.nickname||'').toLowerCase().includes(q));if(!matches.length){leaderList.classList.remove('show');return;}leaderList.innerHTML=matches.map(g=>`<div class="autocomplete-item" onclick="selectLeader(${g.id})">${escapeHtml(getGuardDisplayName(g))} ${g.phone?' - '+escapeHtml(g.phone):''}</div>`).join('');leaderList.classList.add('show');});
+  leaderInp.addEventListener('blur',()=>setTimeout(()=>leaderList.classList.remove('show'),200));
+  const partInp=document.getElementById('movParticipantSearch');
+  const partList=document.getElementById('movParticipantList');
+  partInp.addEventListener('input',()=>{const q=partInp.value.trim().toLowerCase();if(!q){partList.classList.remove('show');return;}const matches=data.guards.filter(g=>(g.name.toLowerCase().includes(q)||(g.nickname||'').toLowerCase().includes(q))&&!movementParticipants.find(p=>String(p.id)===String(g.id)));if(!matches.length){partList.classList.remove('show');return;}partList.innerHTML=matches.map(g=>`<div class="autocomplete-item" onclick="addParticipant(${g.id})">${escapeHtml(getGuardDisplayName(g))} ${g.phone?' - '+escapeHtml(g.phone):''}</div>`).join('');partList.classList.add('show');});
+  partInp.addEventListener('blur',()=>setTimeout(()=>partList.classList.remove('show'),200));
+}
+function selectLeader(id){const g=data.guards.find(x=>x.id===id);if(!g)return;document.getElementById('movLeader').value=g.name;document.getElementById('movLeaderPhone').value=g.phone||'';document.getElementById('movLeaderList').classList.remove('show');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.autocomplete-list').forEach(l=>l.classList.remove('show'));}});
+</script>
+</body>
+</html>
